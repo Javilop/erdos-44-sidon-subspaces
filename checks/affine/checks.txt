@@ -1,0 +1,7 @@
+[] [1, 0, -2, -2, -1] [16, 28, 21, 8] [1]
+Rational gap inequalities passed.
+Rational window estimates, localized loss, and tail reduction passed.
+p=2, k=2: 3 scalar orbits, 9 proper translates, counts by scalar field order {2: 6, 4: 3}
+p=2, k=3: 23 scalar orbits, 161 proper translates, counts by scalar field order {2: 154, 8: 7}
+p=2, k=4: 791 scalar orbits, 11865 proper translates, counts by scalar field order {2: 11790, 4: 60, 16: 15}
+p=3, k=2: 4 scalar orbits, 32 proper translates, counts by scalar field order {3: 24, 9: 8}

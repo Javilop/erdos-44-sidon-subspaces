@@ -1,0 +1,1829 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=23mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{15334B}
+\definecolor{teal}{HTML}{006862}
+\usepackage[pdfencoding=auto,colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={How many marks must a Sidon set lose in a finite-field construction?},pdfauthor={Javi Lopez}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{teal}ERD\H{O}S 44 \quad / \quad ADDITIVE COMBINATORICS}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Sidon sets in finite-field constructions}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Javi Lopez \quad 24 December 2026}
+\fancyfoot[R]{\footnotesize\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\inv}[1]{(#1)^{\!-1}}
+\newcommand{\sml}{\preccurlyeq}
+\newcommand{\bg}{\succcurlyeq}
+\newcommand{\eqs}{\asymp_*}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1.2em}
+\linespread{1.025}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newtheorem*{joint}{Main theorem}
+\newtheorem*{windowlemma}{Window lemma}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink} How many marks must a Sidon set lose\\[4pt]
+in a finite-field construction?\par}
+\medskip
+{\large Javi Lopez}\qquad{\small 24 December 2026}\\[5pt]
+{\small\href{https://github.com/Javilop/erdos-44-sidon-subspaces}
+{\texttt{github.com/Javilop/erdos-44-sidon-subspaces}}}
+\end{center}
+
+\begin{abstract}
+Let \(N=q^2-1\), where \(q\) is a prime power. Take an additive
+coset of size \(q\) in the field of order \(q^2\) and mark its
+cyclic coordinates among the integers. We show that an integer
+Sidon set containing \(1,2,5,7,21\) falls short of \(\sqrt M\)
+by a power greater than \(q^{1/2}\) on these marks, uniformly in
+windows \([1,M]\) from slightly below one period onwards.
+For proper translates we obtain a proportional gap even at
+nine tenths of a period. The main new ingredient for linear spaces
+in characteristic two is a power bound for the number of missing
+quotients. A count of rank-one grids converts this bound into a
+deletion estimate. These results restrict a family of constructions
+for Erd\H{o}s problem 44. The unrestricted problem remains open.
+\end{abstract}
+
+\section*{The common obstruction}
+A set of integers is Sidon if distinct unordered pairs, with repetitions
+allowed, have distinct sums. Equivalently every positive difference
+occurs at most once. Erd\H{o}s problem 44 asks whether every finite
+Sidon set in \([1,L]\) has an extension in \([1,M]\), unchanged on
+\([1,L]\), of size at least \((1-\delta)\sqrt M\) for any
+\(\delta>0\) and some \(M>L\).
+The construction we study places most of the new marks on one
+additive coset, as explored in~\cite{epad}. We allow additional
+marks at arbitrary positions.
+
+Let \(K=\F_{q^2}\), \(N=q^2-1\), fix a generator \(g\) of
+\(K^*\), and write \(P_M(D)=\{i\in[1,M]\cap\Z:g^i\in D\}\).
+The five-element prefix below is the translate by one of a
+pattern in round 3 of~\cite{epad}. Its ten positive differences
+are distinct.
+
+\begin{joint}
+There is an absolute \(0<\eta<1/2\) with the following property.
+Put \(d=q^{1/2+\eta}\). Let \(C\subseteq[1,M]\cap\Z\) be
+Sidon with \(\{1,2,5,7,21\}\subseteq C\).
+For every additive coset \(D=a+U\) of size \(q\) in \(K\),
+and every \(M\ge N-\sqrt{2}\,qd\),
+\[
+ |C\cap P_M(D)|\ \le\ \sqrt M-
+ \big(1-1/\sqrt 2-o(1)\big)d
+ \qquad(q\to\infty).
+\]
+The error is uniform over \(C,g,U,a,M\). If \(a\notin U\), the
+stronger bound \((9999/10000+o(1))\sqrt M\) holds throughout
+\(M\ge9N/10\).
+\end{joint}
+
+Consequently adding \(o(d)\) marks outside one such coset cannot
+produce an extension of size \(\sqrt M-o(d)\) in this range.
+A loss of order \(d\) is still compatible with the asymptotic
+coefficient one sought by Erd\H{o}s.
+
+\paragraph{Proof and reading guide.}
+Sections 1--7 concern the binary case \(q=2^k\). Corollary~\ref{integer}
+gives a loss of at least \(d\) from \(q\) for an arbitrary Sidon
+subset of the marks of \(U\) in any one period. Take
+\(\eta=\varepsilon/2\) there, decreasing \(\varepsilon\) if necessary.
+The lemma below then gives the first assertion for \(D=U\).
+Sections 8--13 treat the remaining cases. Corollary~\ref{prefix}
+proves the assertion for \(a\notin U\), including subfield
+lines. For \(D=U\) with \(q\) odd, the scalar field of \(U\)
+has at least three elements. The additional linear case at the
+end of Section~\ref{windowkernel} and the reduction in
+Section~\ref{bosecase} give the proportional gap directly.
+Since \(d=o(q)\), these stronger bounds imply the claimed
+uniform conclusion for large \(q\). \hfill\(\square\)
+
+\begin{windowlemma}
+Suppose \(\sqrt q=o(d)\), \(d=o(q)\), and a periodic set
+\(P\subset\Z\) has at most \(q\) marks in each period
+of length \(N=q^2-1\). Suppose every integer Sidon subset
+of \(P\) lying in \(N\) consecutive integers has size at most
+\(q-d\). Then every Sidon set \(B\subseteq P\cap[1,M]\)
+satisfies
+\[
+ |B|\le\sqrt M-(1-1/\sqrt 2-o(1))d
+ \qquad\text{for all }M\ge N-\sqrt 2\,qd.
+\]
+\end{windowlemma}
+\begin{proof}
+For \(M\le N\) use \(q-d\) and
+\(\sqrt M\ge q-(1/\sqrt{2}+o(1))d\).
+For a contradiction fix \(0<c<1-1/\sqrt 2\) and take a sequence
+with \(M>N\) and \(s=|B|\ge\sqrt M-cd\).
+Counting ordered pairs in the same residue class gives
+\(s^2/q-s\le2M/N\), by Cauchy--Schwarz and uniqueness of
+positive differences. Dividing by \(M/q\) shows
+\(M/N\to1\), since \(s/\sqrt M\ge1-o(1)\)
+and the inequality first bounds this ratio.
+Thus \(h=M-N<N\), and at most one residue repeats, just twice.
+Now \(s\le q+1\), so along a subsequence
+\(h/(qd)\to\lambda\in[0,2c]\).
+The first and last \(h\) positions each contain at least
+\(s-q+d\ge(1-c+\lambda/2+o(1))d\) marks of \(B\),
+by applying the one-period bound at opposite ends.
+
+Put \(b=\lfloor q^{3/2}\rfloor\) and
+\(r_j=|B\cap[j-b+1,j]|\) for \(1\le j\le M+b-1\).
+We have \(\sum r_j=bs\). Counting pairs by difference gives
+\(\sum r_j^2\le bs+2\sum_{a=1}^{b-1}(b-a)\). Hence
+\[
+ \sum_j(r_j/b-1/\sqrt M)^2
+ \le 2(1-s/\sqrt M)+s/b+b/M
+ \le(2c+o(1))d/q.
+\]
+Each endpoint mark contributes one to \(\sum r_j/b\)
+over the union of the first and last \(h+b\) indices.
+Consequently the number of endpoint marks is at most
+\[
+ \frac{2(h+b)}{\sqrt M}
+ +\sqrt{2(h+b)(2c+o(1))d/q}
+ =\big(2\lambda+2\sqrt{c\lambda}+o(1)\big)d.
+\]
+Comparison gives \(1\le c+\lambda/2+\sqrt{c\lambda}
+\le(2+\sqrt 2)c<1\), a contradiction.
+\end{proof}
+
+\paragraph{Verification and credits.}
+Lean checks the finite variance and endpoint estimates above, the
+finite deletion inequality in Section~\ref{grid} and the deduction
+for integer labels from the missing quotient bound. The asymptotic
+arguments are written proofs. Javi Lopez used OpenAI Codex (GPT-6) for research,
+proof development, checking, formalization, programming and writing.
+Sections~1 and~8 credit the methods of Davis and collaborators.
+
+
+
+\section{Missing quotients of binary subspaces}
+
+Put \(K=\F_{q^2}\), \(H=\F_q\), and \(q=2^k\).
+For a set \(A\subseteq K\) write \(A^*=A\setminus\{0\}\)
+and \(A^{-1}=\{a^{-1}:a\in A^*\}\).
+Let \(U\) be a \(k\)-dimensional \(\F_2\)-subspace of \(K\).
+For \(V\subseteq U^*\) put
+\[
+ r_V(z)=\#\{(u,v)\in V^2:u=zv\},\qquad
+ D(V)=\sum_{z\in K\setminus\{0,1\}}r_V(z)(r_V(z)-1).
+\]
+Thus \(D(V)\) counts ordered pairs of distinct representations of
+the same quotient other than one. By cross multiplication, \(D(V)=0\)
+if and only if equal products of two members of \(V\) force equality
+of the unordered pairs, with repetitions allowed.
+This is the multiplicative Sidon property. When \(V=U^*\) it
+means that \(U\) is a binary Sidon space in the terminology of
+Roth, Raviv and Tamo~\cite{rrt}.
+
+\paragraph{Prior result.}
+Davis~\cite{davis} proved in December 2026 that \(D(U^*)>0\)
+for every \(k\ge4\), settling the binary half-dimensional
+question of Gluesing-Luerssen, Morrison and
+Troha~\cite[before Example 4.9]{gmt}. The latter had found
+existence for \(k=3\) and nonexistence for \(k=4\).
+Davis also gave sharp consequences for the maximum size
+and minimum distance of cyclic orbit codes. The exact proof uses
+power sums and a determinant for the missing ratios.
+An earlier asymptotic argument of Davis~\cite{davisearly} already
+uses Fourier divisibility, energy on every subset of the missing
+ratios, the reciprocal-line calculation, Balog--Szemer\'edi--Gowers
+and Mohammadi's incidence theorem. We credit that argument for
+the framework here. We ask how \emph{many} collisions are forced
+and how robustly they survive deletions.
+
+\begin{theorem}\label{excess}
+There is an absolute \(\varepsilon>0\) such that, for every
+sufficiently large \(k\) and every \(U\) as above, the number
+of excess quotient representations satisfies
+\[
+ B:=\sum_{z\ne0,1}(r_{U^*}(z)-1)_+
+       \ge 42q^{1+\varepsilon}.
+\]
+In particular at least \(3q-4+42q^{1+\varepsilon}\)
+elements of \(K^*\) do not occur as quotients of points of
+\(U^*\).
+\end{theorem}
+
+The factor 42 is only for convenience. A bound of the form
+\(B\gg q^{1+\varepsilon_0}\) gives the displayed inequality
+for any fixed \(0<\varepsilon<\varepsilon_0\) and sufficiently
+large \(q\). The following consequence uses
+both products and quotients to control deletions.
+
+\begin{theorem}\label{strong}
+Take \(\varepsilon\) as in Theorem~\ref{excess}.
+For all sufficiently large \(k\), let \(V\subseteq U^*\)
+satisfy
+\[
+ r_V(z)\le2\quad(z\ne0,1),\qquad
+ \#\{(x,y)\in V^2:xy=w\}\le4\quad(w\in K^*).
+\]
+Then \(m=|U^*\setminus V|\ge q^{1/2+\varepsilon/2}\).
+\end{theorem}
+
+\begin{cor}\label{integer}
+For all sufficiently large \(k\), a multiplicatively Sidon
+subset of \(U^*\) omits at least
+\(q^{1/2+\varepsilon/2}\) points. The same holds for any
+integer Sidon subset of the labels \(i\) of \(g^i\in U^*\)
+taken in any interval of \(q^2-1\) consecutive integers, for
+any generator \(g\) of \(K^*\).
+\end{cor}
+\begin{proof}
+The first case has multiplicity bounds one and two.
+In an interval of one period each nonzero difference modulo
+\(q^2-1\) has at most two possible integer lifts, each
+occurring at most once in an integer Sidon set. Likewise a
+residue of a sum has at most two lifts, each accounting for
+at most two ordered pairs. Here Sidonicity includes repetitions.
+\end{proof}
+
+We first prove a separate collision estimate, also of
+interest when the retained set has arbitrary multiplicities.
+
+\begin{theorem}\label{main}
+There are absolute \(c,\delta>0\) such that, for all sufficiently
+large \(k\), every \(U\) as above and every \(V\subseteq U^*\),
+\[
+ D(V)+qm\ \ge\ c q^{1+\delta},\qquad m=|U^*\setminus V|.
+\]
+One may take \(\delta=1/8000\).
+\end{theorem}
+
+In particular, if \(m\le(c/2)q^\delta\), then
+\(D(V)\ge(c/2)q^{1+\delta}\).
+
+There is also a distance-distribution consequence. For
+\(z\ne0\) write \(r(z)=r_{U^*}(z)=|U\cap zU|-1\).
+Let \(\lambda_i\) count \(z\in K^*\setminus\{1\}\)
+with \(\dim_{\F_2}(U\cap zU)=i\).
+Then
+\[
+ D(U^*)=\sum_{i=2}^{k}(2^i-1)(2^i-2)\lambda_i .
+\]
+In particular, for a full-length cyclic orbit with minimum
+subspace distance \(2k-4\), one has \(\lambda_i=0\) for \(i>2\)
+and \(6\lambda_2=D(U^*)\gg q^{1+\delta}\).
+Here full length means that all scalar translates are distinct,
+and the distance between two \(k\)-spaces is twice \(k\) minus
+twice the dimension of their intersection. The range of
+\(\lambda_2\) is studied in~\cite[Section 6]{gl}
+and~\cite[Section 5]{cg}. The bound here is specific to the
+binary half-dimensional regime.
+
+\paragraph{Relation to Erd\H{o}s problem 44.}
+Taking cyclic coordinates of \(K^*\), the \(q-1\) marks from \(U^*\)
+lie in a group of order \(q^2-1\). Rounds 4 and 6
+of~\cite{epad} investigate this construction for extending
+finite Sidon patterns at asymptotic coefficient one.
+Davis already excludes multiplicative Sidonicity of the entire
+set for \(k\ge4\).
+Corollary~\ref{integer} rules out a repair by \(o(q^{1/2+\varepsilon/2})\)
+deletions even for integer Sidonicity in a single period.
+Larger deletions of size \(o(q)\) remain possible in principle.
+The original extension problem remains open.
+
+\paragraph{Proof outline.}
+The next three sections quantify the Fourier and incidence
+argument of~\cite{davisearly}. We keep all numerators when
+discarding denominators, and estimate the resulting mixed
+energy. Section~\ref{grid} uses the additive structure of the
+full space to bound the number of excess quotient representations
+in terms of \(m^2\). This already gives \(m\gg\sqrt q\).
+Section~\ref{fieldslice} uses the trace dual of \(U\) to
+control the distribution of excess quotients on the only
+two possible exceptional subfields. In Section~\ref{correction}
+a rounded correction preserves Fourier divisibility, allowing
+us to repeat the reciprocal-energy argument on a smaller scale.
+This proves Theorems~\ref{excess} and~\ref{strong}
+by elementary means, without
+the two quantitative estimates used in Section~\ref{explicit}.
+
+\section{The missing quotients}
+
+Let \(S=\{z\in K^*:r(z)=0\}\). As the \(q-1\) nonzero elements
+of \(U\) give only \((q-1)(q-2)\) ordered ratios off the diagonal,
+\[
+ |S|\ge 3q-4,\qquad S^{-1}=S,\qquad S+1=S .
+\]
+As in~\cite[Section 1]{davis}, inversion swaps numerator
+and denominator. Translation by \(1\) replaces the numerator \(u\)
+by \(u+v\) and permutes the represented ratios other than one.
+It also permutes \(K\setminus\{0,1\}\).
+
+In Davis's asymptotic proof~\cite{davisearly}, assuming \(U^*\)
+is Sidon gives a weighted indicator of \(S\). We keep \(S\) fixed
+but admit repeated ratios. We then omit a set of denominators,
+retaining all numerators, and define the signed function
+\[
+ F_V=\one_K-\sum_{v\in V}\one_{U/v}+q\,\one_{\{0,1\}},
+ \qquad M=\sum_{x\in K}F_V(x)^2,\qquad R=M/q .
+\]
+In particular, \(F_V=1\) on \(S\) and \(R\ge1\).
+The proof will show \(R\gg q^\delta\) uniformly in \(V\).
+
+\begin{lemma}\label{trim}
+For \(m=0\) one has \(M=3q+4+D(U^*)\).
+For \(m\le\sqrt q\) one has \(M\ll q(1+m)+D(V)\).
+\end{lemma}
+\begin{proof}
+Put \(X=U^*\setminus V\), and for \(z\ne0,1\) write
+\(b(z)=\#\{v\in V:zv\in X\}\) and \(s(z)=r_V(z)+b(z)\).
+At \(0,1\) the function \(F_V\) equals \(m+2\), and elsewhere
+it equals \(1-s(z)\). Since \(\sum_{z\ne0,1}s(z)=|V|(q-2)\),
+\[
+ M=3q+4+(q+6)m+2m^2+\sum_{z\ne0,1}s(z)(s(z)-1).
+\]
+This gives the first identity.
+
+The mixed products admit a useful second count. For
+\(x,x'\in X\) and \(v,v'\in V\), equality \(x/v=x'/v'\)
+is equivalent to \(x/x'=v/v'\). Thus
+\[
+ \sum_{z\ne0,1}b(z)^2
+ = m|V|+\sum_{z\ne0,1}r_X(z)r_V(z)
+ \le mq+m^2+m^{3/2}D(V)^{1/2}.
+\]
+Indeed \(r_V\le1+(r_V-1)_+\),
+\(\sum_{z\ne0,1}(r_V(z)-1)_+^2\le D(V)\) and
+\(\sum_{z\ne0,1}r_X(z)^2\le m^3\), so this is Cauchy--Schwarz.
+For \(m\le\sqrt q\), the last term is at most \((mq+D(V))/2\).
+Finally, for nonnegative integers \(a,b\),
+\((a+b)(a+b-1)\le 2a(a-1)+2b^2+b\),
+since the difference is \((a-b)^2-(a-b)+b\).
+Apply this pointwise to \(r_V,b\), using \(\sum b(z)=m|V|\).
+\end{proof}
+
+For \(T\subseteq K\) write
+\(E(T)=\#\{(a,b,c,d)\in T^4:a+b=c+d\}\).
+
+\begin{lemma}[Weighted version of the argument in~\cite{davisearly}]\label{walsh}
+For every \(T\subseteq S\),
+\[
+ E(T)\ \ge\ \frac{q^2|T|^4}{M^3}=\frac{|T|^4}{qR^3}.
+\]
+\end{lemma}
+\begin{proof}
+Write \(F=F_V\).
+Take the unnormalized Fourier transform on the additive group of \(K\),
+using the characters \((-1)^{\Tr(ax)}\), where \(\Tr\) is the absolute trace.
+The transform of a subgroup indicator is zero or its order,
+by character orthogonality. Consequently every \(\widehat F(a)\)
+is an integer multiple of \(q\). Parseval gives
+\(\sum_a|\widehat F(a)|^2=q^2 M\), so
+\(P=\supp\widehat F\) has at most \(M\) elements. Also
+\(\sum_a|\widehat{\one_T}(a)|^4=q^2 E(T)\) by orthogonality.
+Two applications of Cauchy--Schwarz give
+\[
+ |T|=\sum_x F(x)\one_T(x)
+ \le q^{-2}(q^2 M)^{1/2}|P|^{1/4}(q^2 E(T))^{1/4}.
+\]
+Raising to the fourth power yields the claim.
+\end{proof}
+
+\begin{lemma}[Quantitative form of the line bound in~\cite{davisearly}]\label{lines}
+If \(L=a+bH\) with \(b\ne0\), then
+\[
+ |(S\setminus H)\cap L|\le (3qR^3)^{1/2}.
+\]
+\end{lemma}
+\begin{proof}
+For \(z\notin H\), distinct unordered pairs of different points of
+\((z+H)^{-1}\) have distinct sums. Indeed, for \(s,t\in H\),
+\(s\ne t\), the reciprocal of such a sum is
+\[
+ \left(\frac1{z+s}+\frac1{z+t}\right)^{-1}
+ = z+\frac{z^2+st}{s+t}.
+\]
+Since \(z^2\notin H\), equality determines \(s+t\) and \(st\)
+uniquely by linear independence of \(1,z^2\) over \(H\).
+The roots of the resulting quadratic recover the unordered pair.
+This property persists under translation and nonzero scaling.
+Any \(m\)-point subset of such a set has energy at most
+\(m^2+2m(m-1)\), the first term accounting for zero sums.
+
+If \(0\notin L\), apply this to \((S\cap L)^{-1}\subseteq S\).
+Lemma~\ref{walsh} gives \(|S\cap L|^4\le 3qR^3|S\cap L|^2\).
+If \(L=bH\ne H\), then \(1\notin L\) and \(1+L\) avoids zero.
+Use \(S+1=S\) and the preceding case. The line \(H\) itself
+contributes nothing after removing \(H\).
+\end{proof}
+
+\section{Elementary proof of a power bound}\label{elementary}
+
+The following observations will be used twice. Let \(F:K\to\mathbb R\)
+be any function whose unnormalized Fourier transform takes values
+in \(q\mathbb Z\), and put \(M_F=\sum_x F(x)^2\).
+The proof of Lemma~\ref{walsh}, with absolute values, gives
+\begin{equation}\label{general}
+ E(T)\ge\frac{q^2}{M_F^3}\left|\sum_{x\in T}F(x)\right|^4
+ \qquad(T\subseteq K,\ M_F>0).
+\end{equation}
+In particular Lemmas~\ref{walsh} and~\ref{lines} hold with
+\(M_F\) and \(M_F/q\) in place of \(M,R\) whenever
+\(F\ge1\) on \(S\).
+
+We first prove \(R\gg q^\delta\) for some absolute \(\delta>0\)
+without quantitative incidence estimates. If this fails we can
+choose \(k\to\infty\), \(U,V\) with \(R\le q^{1/j}\)
+at the \(j\)-th step, so \(R=q^{o(1)}\).
+Write \(X\sml Y\) if \(X\le q^{o(1)}Y\) along this sequence
+and \(X\eqs Y\) if both inequalities hold. All estimates involving
+families are uniform over their indicated parameters. Only boundedly
+many operations on these estimates will be used. We call a subset of a
+set of size \(\eqs q\) \emph{large} if its own size is \(\eqs q\).
+
+\begin{lemma}[Dense graph form of Balog--Szemer\'edi--Gowers]\label{bsg}
+Let \(|X|,|Y|\eqs q\) and let \(G\subseteq X\times Y\)
+have size \(\eqs q^2\). If the sums along the edges of \(G\)
+form a set \(P\) of size \(\sml q\), there exist large
+\(X'\subseteq X\), \(Y'\subseteq Y\) with \(|X'+Y'|\sml q\).
+\end{lemma}
+\begin{proof}
+Set \(N=\max(|X|,|Y|)\) and \(\rho=|G|/(4N^2)\eqs1\).
+Repeatedly remove vertices of degree below \(\rho N\).
+At most \(2\rho N^2\) edges are removed, so a nonempty graph remains.
+In this graph call an ordered pair on the left bad if it has fewer than
+\(\eta N\) common neighbors, with \(\eta=\rho^4/16\).
+Counting bad pairs inside neighborhoods on the right, with multiplicity,
+gives at most \(\eta N^3\). There are at least \(\rho N\)
+remaining right vertices. Some neighborhood \(X_0\) on the left
+therefore contains at most \(\eta N^2/\rho\) bad pairs.
+
+Keep in \(X'\) the vertices of \(X_0\) with at most
+\(\rho^2 N/4\) bad partners in \(X_0\). At most
+\(4\eta N/\rho^3=\rho N/4\) vertices are discarded.
+Let \(Y'\) consist of right vertices with at least
+\(\rho^2 N/2\) neighbors in \(X_0\). Since \(X_0\) sends
+at least \(\rho^2 N^2\) edges, \(|Y'|\ge \rho^2N/2\).
+For \(x\in X'\), \(y\in Y'\) there are at least
+\(\rho^2\eta N^2/4\) walks \(x,b,a,y\) with \(a\in X_0\).
+Indeed at least \(\rho^2 N/4\) choices of \(a\) are good partners
+of \(x\), each with at least \(\eta N\) common neighbors \(b\).
+For fixed endpoints the triples
+\((x+b,b+a,a+y)\in P^3\) identify the walks uniquely.
+Their sum is \(x+y\). Choosing one pair of endpoints per distinct
+sum proves \(|X'+Y'|\le 4|P|^3/(\rho^2\eta N^2)\sml q\).
+\end{proof}
+
+We use the Ruzsa triangle inequality in characteristic two,
+\begin{equation}\label{ruzsa}
+ |B+C|\,|J|\le |B+J|\,|J+C|.
+\end{equation}
+For each \(s\in B+C\) choose a representation \(s=b+c\).
+The pair \((b+j,j+c)\) recovers \(s\), then \(j\).
+
+\begin{lemma}\label{sumtools}
+If \(|A|\eqs q\), \(|A+A|\sml q\), then for every fixed
+positive integer \(m\), \(|mA|\sml q\), where \(mA\) is the
+\(m\)-fold sumset. If a family of scalars \(c\) satisfies
+\(|A+cA|\sml q\) uniformly, so do all scalars formed from its
+members by a bounded number of field operations, with division by
+zero excluded.
+\end{lemma}
+\begin{proof}
+For the first part take \(\varnothing\ne B\subseteq A\) minimizing
+\(h=|B+A|/|B|\sml1\). The argument of Petridis~\cite{petridis}
+gives \(|B+C+A|\le h|B+C|\) for any finite \(C\).
+Indeed add translates \(B+c\) one at a time. If the overlap
+with the preceding union is \(B'+c\), the increase after adding
+\(A\) is at most \(|B+A|-|B'+A|\le h(|B|-|B'|)\).
+Summing and then iterating gives
+\(|mA|\le |B+mA|\le h^m|B|\sml q\).
+
+Inversion of a nonzero scalar preserves the respective sumset size.
+Multiplication follows from~\eqref{ruzsa} with intermediate set
+\(cA\) for the product \(cd\) when \(c\ne0\). For addition, a
+maximal disjoint collection of translates \(u+A\), \(u\in cA\),
+has \(\sml1\) members because all lie in \(cA+A\).
+By maximality \(cA\) is covered by that many translates of \(A+A\).
+Cover \(dA\) in the same way. Then \(A+(c+d)A\) is covered by
+\(\sml1\) translates of \(5A\). This proves the assertion by
+induction on the number of operations.
+\end{proof}
+
+\subsection*{Concentration from reciprocal energy}
+
+A fractional linear transformation is a map
+\(t\mapsto(at+b)/(ct+d)\) with \(ad-bc\ne0\) on
+\(\mathbb P^1(K)=K\cup\{\infty\}\), using the usual conventions
+at a pole and at infinity.
+
+\begin{lemma}\label{fields}
+Let \(A\subseteq K^*\), \(|A|\eqs q\) and \(|A+A|\sml q\).
+Suppose \(E(A^{-1})\eqs q^3\).
+Put \(X=(A+A)^{-1}\). Then for some fractional linear transformation
+\(\phi\),
+\[
+ |X\cap\phi(\mathbb P^1(H))|\eqs q .
+\]
+\end{lemma}
+
+\begin{proof}
+\emph{Incidences.}
+The following conversion to incidences uses the identity in
+Mohammadi~\cite[Lemma 23]{moh}. We remove the exceptional quadruples
+explicitly. Consider
+\[
+ a^{-1}+b^{-1}=(a')^{-1}+(b')^{-1}\ne0,\qquad
+ a,b,a',b'\in A,\qquad b\ne b'.
+\]
+Discarding zero sums and \(b=b'\) costs at most \(2|A|^2\)
+quadruples, leaving \(\eqs q^3\). Put \(c=b^{-1}\),
+\(d=(b')^{-1}\) and write \(s\) for the reciprocal of the common
+sum. Then
+\[
+ x=(a+b)^{-1}=c+c^2s,\qquad
+ y=(a'+b')^{-1}=d+d^2s.
+\]
+Thus \((x,y)\in X^2\) is on the line
+\[
+ y=(d/c)^2 x+d(1+d/c).
+\]
+The slope recovers \(d/c\), since squaring is injective, and the
+intercept then recovers \(d,c\), since \(d/c\ne1\).
+The incident point recovers \(a,a'\) as well.
+Hence \(\sml q^2\) nonhorizontal, nonvertical lines yield
+\(\bg q^3\) incidences with \(X^2\).
+
+Let \(n_\ell\) count the points of \(X^2\) on each such line.
+Ignoring lines with \(n_\ell<3\) costs only \(\sml q^2\)
+incidences. By H\"older's inequality,
+\[
+ \sum_\ell n_\ell(n_\ell-1)(n_\ell-2)\bg q^5.
+\]
+Indeed for \(n_\ell\ge3\) the summand is at least \(2n_\ell^3/9\).
+Distinct points on a line have distinct ordinates and a pair
+of points determines its line. As \(|X|\eqs q\), there are
+distinct \(y_1,y_2\in X\) for which \(\bg q^3\) ordered triples
+of distinct collinear points have first two ordinates \(y_1,y_2\).
+A third ordinate \(y\ne y_1,y_2\) gives the condition
+\[
+ x_1+\lambda x_2=(1+\lambda)x_3,\qquad
+ \lambda=\frac{y_1-y}{y-y_2}.
+\]
+The map \(y\mapsto\lambda\) is fractional linear. For each
+\(\lambda\) there are at most \(|X|^2\) choices of the abscissae.
+Consequently for a set \(\Lambda\) of \(\eqs q\) distinct
+\(\lambda\)'s there are \(\eqs q^2\) solutions in \(X^3\)
+for each \(\lambda\). This follows by retaining ordinates
+contributing at least half the average over \(X\).
+
+\emph{A common set.}
+Apply Lemma~\ref{bsg} to \(X,\lambda X\) with edges whose sums
+belong to \((1+\lambda)X\). We obtain large sets
+\(B_\lambda,C_\lambda\subseteq X\) such that
+\(|B_\lambda+\lambda C_\lambda|\sml q\).
+There is a \(\lambda_0\in\Lambda\) such that for \(\eqs q\)
+members \(\lambda\in\Lambda\), both
+\[
+ I=B_{\lambda_0}\cap B_\lambda,\qquad
+ J=C_{\lambda_0}\cap C_\lambda
+\]
+are large. Indeed the rectangles \(B_\lambda\times C_\lambda\)
+have total size \(\eqs q^3\) counted with multiplicity.
+By Cauchy--Schwarz their ordered pairwise intersections have total
+size \(\eqs q^4\). Fix a first rectangle contributing at least
+the average and retain intersections contributing at least half
+its average. Each retained intersection has size \(\eqs q^2\).
+
+Write \(B=B_{\lambda_0}\), \(C=C_{\lambda_0}\).
+By~\eqref{ruzsa}, \(|B+B|,|C+C|\sml q\).
+For each retained \(\lambda\), two more applications give
+\[
+ |B+\lambda C|
+ \le\frac{|B+I|\,|I+\lambda J|\,|J+C|}{|I|\,|J|}\sml q.
+\]
+With \(\mu=\lambda/\lambda_0\), use the intermediate set
+\(\lambda C\) to obtain
+\[
+ |B+\mu B|\le
+  \frac{|B+\lambda C|\,|\mu B+\lambda C|}{|C|}\sml q .
+\]
+Let \(P\) be the set of these \(\mu\)'s. Then \(|P|\eqs q\)
+and \(P\subseteq f(X)\) for a single fractional linear map \(f\).
+
+\emph{A subfield.}
+We include the short sum-product argument in the spirit of
+Bourgain, Katz and Tao~\cite{bkt}. Any family \(W\) of scalars
+formed from \(P\) by a bounded number of field operations has
+\(|W|\sml q\). Indeed, by Lemma~\ref{sumtools},
+\(|B+wB|\sml q\) uniformly for \(w\in W\). Cauchy--Schwarz
+supplies \(\bg q^3\) quadruples in \(B^4\) satisfying
+\(b_1+w b_2=b_3+w b_4\) for each \(w\).
+At most \(|B|^2\) have \(b_2=b_4\), and every remaining
+quadruple determines \(w\). Since there are only \(|B|^4\)
+quadruples, the bound on \(|W|\) follows.
+
+Put \(R=(P-P)/(P-P)\), always excluding zero denominators.
+It contains \(0,1\), is closed under inversion of nonzero elements
+and has size \(\eqs q\). The lower bound follows by fixing a
+nonzero denominator and one term of the numerator.
+If \(R\) is not a field, there exists
+\(t\in(R+R)\cup(RR)\) outside \(R\).
+Then \((u,v)\mapsto u+tv\) is injective on \(P^2\).
+This gives \(|P+tP|=|P|^2\eqs q^2\), impossible by the bound
+on families of bounded complexity. Therefore \(R\) is a subfield.
+In \(\F_{2^{2k}}\) the only subfield of size \(\eqs q\)
+for large \(k\) is \(H\), since every proper divisor of \(2k\)
+other than \(k\) is at most \(2k/3\).
+For distinct \(u_0,u_1\in P\), we have
+\(P\subseteq u_0+(u_1-u_0)H\). Taking the inverse image by
+\(f\) proves the lemma.
+\end{proof}
+
+\subsection*{Contradiction}
+
+Choose \(T\subseteq S\setminus H\) of size \(q\), possible since
+\(|S|\ge 3q-4\). By Lemma~\ref{walsh}, \(E(T)\eqs q^3\).
+Let \(m(s)\) count ordered representations of \(s\) as a sum
+of two elements of \(T\). The sums with \(m(s)\ge E(T)/(2q^2)\)
+account for at least half of \(\sum_s m(s)^2\).
+There are \(\sml q\) such sums, involving \(\eqs q^2\)
+ordered pairs since \(m(s)\le q\).
+Lemma~\ref{bsg} and~\eqref{ruzsa} now give a large \(A\subseteq T\)
+with \(|A+A|\sml q\). Also \(A^{-1}\subseteq S\), so
+\(E(A^{-1})\eqs q^3\) by Lemma~\ref{walsh} again.
+
+By Lemma~\ref{fields} and inversion on the projective line, there is
+a fractional linear transformation \(g\) such that
+\[
+ |(A+A)\cap g(\mathbb P^1(H))|\eqs q .
+\]
+This is impossible, as we now show. Put \(D=A+A\). Up to at most
+one extra finite point, the finite part of \(g(\mathbb P^1(H))\)
+is either an affine line \(a+bH\) or a set \(a+b(z+H)^{-1}\)
+with \(z\notin H\), where \(b\ne0\). Indeed if the denominator
+of \(g\) is constant we get a line. Otherwise write
+\(g(t)=a+b/(t+z)\) and observe that \(z\in H\) gives a line
+after including \(g(\infty)=a\).
+
+For a line \(L=a+bH\), Lemma~\ref{lines} shows that \(A\)
+meets \(\bg q^{1/2}\) distinct cosets of \(bH\).
+Translating \(D\cap L\) by one element of \(A\) in each
+such coset gives disjoint sets in \(3A\). Thus
+\(|D\cap L|\sml q^{1/2}\) by Lemma~\ref{sumtools}.
+For the second type, every unordered pair of distinct points
+has a different sum, as proved in Lemma~\ref{lines}.
+If \(m\) points lie in \(D\), then
+\(\binom m2\le |D+D|=|4A|\sml q\).
+Again \(m\sml q^{1/2}\). Both bounds contradict the required
+intersection size. This proves \(R\gg q^\delta\) for some
+absolute \(\delta>0\). Reducing \(\delta\) if necessary to
+have \(\delta<1/2\), Lemma~\ref{trim} yields the assertion
+of Theorem~\ref{main} when \(m\le\sqrt q\), absorbing the
+\(O(q)\) term for all large \(q\). When \(m>\sqrt q\), the
+term \(qm\) alone suffices.
+\hfill\(\square\)
+
+\paragraph{Two reusable conclusions.}
+First, the same proof up to the application of
+Lemma~\ref{trim} gives
+\begin{equation}\label{any}
+ M_F\gg q^{1+\delta_0}
+ \quad\text{if }\widehat F\text{ takes values in }q\mathbb Z
+ \text{ and } F\ge1\text{ on }S
+\end{equation}
+for some absolute \(\delta_0>0\), by~\eqref{general}.
+Second, all the counting arguments of this section work with
+a scale \(L\) in place of \(q\) provided \(q^{c_0}\le L\le q\)
+for a fixed \(c_0>0\), retaining the comparison factors
+\(q^{o(1)}\). In Lemma~\ref{fields} the subfield at that scale
+would be the field \(R\) constructed by the pivot argument,
+of size \(\eqs L\). The identification of this field as
+\(H\) was made only at the very end. For clarity we record
+the precise version we need.
+
+\begin{lemma}\label{scaled}
+Suppose \(q^{c_0}\le L\le q\) along a sequence, and
+\(T\subseteq K\setminus\{0,1\}\) has size \(\eqs L\),
+is invariant under inversion and addition of one, and satisfies
+\[
+ E(Y)\bg |Y|^4/L\quad\text{for every }Y\subseteq T .
+\]
+Then for all large indices some subfield \(G\subseteq K\)
+of size \(\eqs L\) meets \(T\).
+\end{lemma}
+\begin{proof}
+The popular-sums argument above gives \(A\subseteq T\)
+with \(|A|\eqs L\), \(|A+A|\sml L\) and
+\(E(A^{-1})\eqs L^3\). Repeat the proof of
+Lemma~\ref{fields} with \(L\) in place of the set size
+\(q\), stopping with the field \(G=R\) of size \(\eqs L\).
+It gives \(\eqs L\) points of \(A+A\) on a fractional
+linear image of \(\mathbb P^1(G)\).
+
+Suppose \(T\cap G=\varnothing\). For a line \(a+bG\)
+avoiding zero, its reciprocal has distinct unordered sums
+of different points by the calculation in Lemma~\ref{lines}.
+That calculation only needs \(z^2\notin G\) when
+\(z\notin G\), valid for every finite subfield in
+characteristic two. The energy hypothesis on the reciprocal
+of \(T\cap(a+bG)\) therefore gives
+\(|T\cap(a+bG)|\sml L^{1/2}\).
+Translation by one handles lines through zero other than
+\(G\), and \(G\) is disjoint from \(T\).
+The same disjoint translates in \(3A\), or distinct sums
+in \(4A\), as in the preceding contradiction now bound the
+intersection of \(A+A\) with the indicated fractional linear
+image by \(\sml L^{1/2}\), which is impossible.
+\end{proof}
+
+\section{An explicit exponent}\label{explicit}
+
+We now track the losses in the incidence approach of
+Davis~\cite{davisearly}. For a numerical bound we use two external
+estimates in place
+of the elementary argument in Section~\ref{elementary}.
+Assume \(R\le q^{1/8000}\), since otherwise we are done.
+Choose \(T\subseteq S\setminus H\) of size \(q\).
+Lemma~\ref{walsh} gives \(E(T)\ge q^3/R^3\).
+Apply Reiher and Schoen~\cite[Theorem 1.2]{rs} with energy
+parameter \(R^3\) and \(\varepsilon=1/4\). Since subtraction
+is addition in \(K\), there is \(A\subseteq T\) with
+\[
+ n:=|A|\gg q R^{-3/2},\qquad |A+A|\ll R^{12}n.
+\]
+Write \(D=A+A\), \(X=D^{-1}\). Then \(n-1\le |X|\ll R^{12}n\).
+The minimizing-set argument of Lemma~\ref{sumtools} gives
+\(|3A|\ll R^{36}n\) and \(|4A|\ll R^{48}n\).
+
+We verify the nonconcentration hypothesis for Mohammadi's
+point-line incidence bound~\cite[Theorem 2, (12)--(14)]{moh}.
+For each proper subfield \(G\subset K\) and \(a,b\in K\), we need
+\[
+ |X\cap(a+bG)|\ll\max\{|G|^{1/2},|X|^{51/52}\}.
+\]
+For \(b=0\) this is immediate. For \(G\ne H\) use \(|G|\le q^{2/3}\).
+For \(G=H\), invert the line as at the end of
+Section~\ref{elementary}. A translate of a scaled reciprocal
+line avoiding zero before inversion gives at most
+\(1+O(|4A|^{1/2})\ll q^{1/2}R^{24}\) points of \(D\).
+For a line, \(A\) meets \(\gg n/(q^{1/2}R^{3/2})\) parallel
+cosets by Lemma~\ref{lines}, giving at most
+\(O(q^{1/2}R^{75/2})\) points of \(D\) by the bound on \(3A\).
+All three estimates suffice since
+\(|X|\gg qR^{-3/2}\) and \(R\le q^{1/8000}\).
+
+The incidence conversion in Lemma~\ref{fields} applies verbatim
+before the use of H\"older's inequality. It bounds
+\(E(A^{-1})\) by \(2n^2\) plus the incidences of \(X^2\)
+with at most \(n^2\) distinct lines. The discarded zero sums
+and repeated lines on the diagonal therefore cause no ambiguity.
+Since \(|K|=q^2\), the cited estimate yields
+\[
+ \frac{n^4}{qR^3}\le E(A^{-1})\ll n^2+
+ \left(|X|^{173/104}+q^{-2/285}|X|^{476/285}\right)n^{4/3},
+\]
+where the lower bound is Lemma~\ref{walsh} on \(A^{-1}\subseteq S\).
+The first term is negligible because \(n^2/(qR^3)\gg qR^{-6}\).
+Substituting \(|X|\ll R^{12}n\), the other two terms are at most
+constant multiples of
+\[
+ R^{12\cdot173/104} n^{3-1/312},
+ \qquad q^{-2/285} R^{12\cdot476/285} n^{3+1/285}.
+\]
+One of them must dominate up to a constant. Using
+\(n\gg qR^{-3/2}\), this requires, respectively,
+\[
+ q\ll R^{312\cdot3+36\cdot173+313\cdot3/2}
+       =R^{15267/2}
+ \quad\text{or}\quad
+ q\ll R^{285\cdot3+12\cdot476+284\cdot3/2}=R^{6993}.
+\]
+Each contradicts \(R\le q^{1/8000}\) for sufficiently large \(q\).
+The same application of Lemma~\ref{trim} now proves
+Theorem~\ref{main} with \(\delta=1/8000\).
+\hfill\(\square\)
+
+\section{The cost of deleting marks}\label{grid}
+
+Write \(X=U^*\setminus V\),
+\(m=|X|\) and put
+\[
+ e(z)=(r(z)-1)_+\quad(z\ne0,1),\qquad e(0)=e(1)=0,\qquad
+ B=\sum_z e(z).
+\]
+Thus \(|S|=3q-4+B\) by counting the total number of
+ordered pairs with distinct entries. The function \(e\)
+is invariant under inversion on \(K^*\) and addition of
+one on \(K\), by the same bijections that preserve \(S\).
+
+\begin{lemma}\label{grids}
+Under the multiplicity hypotheses of Theorem~\ref{strong},
+one has \(B\le42m^2\). Hence Theorem~\ref{excess} implies
+Theorem~\ref{strong}.
+\end{lemma}
+\begin{proof}
+For each \(z\ne0,1\) and each \(t\in U^*\) with \(zt\in U\)
+consider the column
+\[
+ (t,zt,(1+z)t)^{\mathsf T}.
+\]
+It consists of distinct nonzero elements of \(U\).
+Let \(b_z\) count columns with at least two entries in \(X\).
+Any two entries in specified positions determine \(z,t\),
+so \(\sum_z b_z\le 3m^2\). For fixed \(z\) every other column
+has two entries in \(V\). For each of the three position
+pairs their ratio is fixed and is different from one.
+Each ratio has at most two representations in \(V\), so
+\(r(z)\le b_z+6\). The terms with \(b_z>0\) contribute at
+most \(6\sum_z b_z\le18m^2\) to \(B\), since \(b_z+5\le6b_z\) there.
+
+Now take \(b_z=0\) and any two distinct columns,
+with parameters \(s,t\). Complete them to a rank-one grid
+\[
+ \begin{pmatrix}
+ s&t&s+t\\
+ zs&zt&z(s+t)\\
+ (1+z)s&(1+z)t&(1+z)(s+t)
+ \end{pmatrix}.
+\]
+The third column is of the same kind. Any two full rows of
+surviving entries would give three distinct representations
+in \(V\) of the same nonidentity quotient. Thus two rows
+have missing entries. Since every column has at most one
+missing entry, we have two missing corners in different
+rows and columns, and the opposite two corners survive.
+
+There are nine choices of the two rows and two columns
+and two choices of the missing diagonal.
+Fix those positions and the two missing values in \(X\).
+The product of the opposite corners is fixed, so at most
+four ordered pairs are possible for them. The four corners
+determine the whole grid by addition of rows and columns,
+and the grid determines \(z,s,t\). Repetitions in different
+rows and columns do not affect this count. Consequently
+\[
+ \sum_{b_z=0} r(z)(r(z)-1)\le72m^2 .
+\]
+This gives \(B\le42m^2\) using \(r(z)\ge3\) whenever
+\(r(z)>1\), since \(r(z)\) is one less than a power of two.
+
+\end{proof}
+
+\paragraph{A first consequence.}
+Let \(F=F_{U^*}\) be the untrimmed function of Section 2.
+Then
+\[
+ F=P-e,\qquad P=\one_S+2\one_{\{0,1\}}.
+\]
+If \(B<q/2\), the bound \(|\widehat e|\le B\) and the
+divisibility of \(\widehat F\) imply
+\(|\widehat F|\le2|\widehat P|\) at every frequency. This is
+automatic at a zero frequency coefficient of \(\widehat F\),
+and at every other coefficient its modulus is at least \(q\).
+Parseval yields
+\[
+ M_F\le4\sum_x P(x)^2=4(|S|+8)=O(q),
+\]
+contradicting~\eqref{any} for large \(q\).
+Thus \(B\ge q/2\) and, under the multiplicity hypotheses,
+\(m\ge\sqrt{q/84}\).
+We next improve the exponent.
+
+\section{Quotient multiplicities on subfields}\label{fieldslice}
+
+We next prove a bound for the \emph{first} moment of the
+excess, without any restriction on \(U\).
+Retain \(e\) and \(B\) from Section~\ref{grid}.
+Suppose Theorem~\ref{excess} fails, and take a sequence
+\(q\to\infty\) with \(B\le q^{1+o(1)}\).
+Continue to use the comparisons of Section~\ref{elementary}.
+
+Call an ordered pair \(x\ne y\) in \(U^*\) bad when
+\(r(x/y)>1\), and let \(d_x\) count such pairs with first
+entry \(x\). Since positive multiplicities are odd,
+\[
+ \sum_x d_x=\sum_{z\ne0,1:\ r(z)>1} r(z)\le 3B/2.
+\]
+If \(x\in (U\cap zU)^*\) with \(z\ne0,1\), then
+\(d_x\ge r(z)-1\). Indeed, for any other \(y\in(U\cap zU)^*\),
+the ratio \(x/y\) also has the representation
+\((x/z)/(y/z)\). Consequently \(r(z)(r(z)-1)\le3B/2\).
+In particular
+\begin{equation}\label{basic}
+ B\sml q,\qquad |S|\sml q,\qquad \max_z e(z)\sml q^{1/2}.
+\end{equation}
+
+Let \(\mathcal G\) consist of the subfields of \(K\)
+of extension degree three or four, meaning \([K:G]=3\)
+or \(4\). There are at most two, of sizes \(q^{2/3}\)
+and \(q^{1/2}\) when present. We need the following
+uniformity statement.
+
+\begin{lemma}\label{flatlemma}
+For each \(G\in\mathcal G\) there is a real constant
+\(c_G\ge0\) such that
+\begin{equation}\label{flat}
+ \sum_{z\in G}|e(z)-c_G|=o(q),\qquad c_G |G|\sml q .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\emph{Splitting into directions.}
+Write \(l=|G|\). Partition \(U^*\) by the one-dimensional
+\(G\)-subspaces \(aG\) of \(K\), retaining nonempty parts.
+Write \(W_j=U\cap a_jG\) for the corresponding additive
+subgroups including zero, and \(w_j=|W_j|\).
+For \(z\in G^*\) all representations are internal to these
+parts. Thus \(r(z)=\sum_j r_j(z)\), where
+\(r_j(z)=|W_j\cap zW_j|-1\). We have
+\[
+ \sum_j(w_j-1)(w_j-2)=\sum_{z\in G^*\setminus\{1\}}r(z)
+ \le l+B,\qquad
+ \sum_j(w_j-1)=q-1,\qquad \sum_j w_j^2\sml q.
+\]
+
+For each large part \(w_j>\sqrt l\), put \(c_j=w_j^2/l-1\).
+Since
+\[
+ |W_j\cap zW_j|=\frac{w_j^2}{|W_j+zW_j|}\ge w_j^2/l ,
+\]
+we have \(r_j(z)\ge c_j\) on \(G^*\), with total error
+\[
+ \sum_{z\in G^*}\big(r_j(z)-c_j\big)
+ =(w_j-1)^2-(l-1)(w_j^2/l-1)
+ = (l-w_j)^2/l\le l .
+\]
+Thus the parts with \(w_j\ge w>\sqrt l\) together agree
+with the constant \(\sum_{w_j\ge w}c_j\) up to total error
+\(\sml lq/w^2\) on \(G^*\). This constant is \(\sml q/l\).
+
+For parts with \(w_j\le v\), the total contribution to
+\(\sum_{z\in G^*\setminus\{1\}}r(z)\) is
+\begin{equation}\label{small}
+ \ll lT+vB/T\qquad(T\ge2).
+\end{equation}
+Indeed, quotients with \(r(z)\le T\) account for at most
+\(lT\). For the others every numerator has \(d_x\ge T-1\),
+so there are \(O(B/T)\) possible numerators, each with
+at most \(v\) denominators in its part.
+Throughout, passing from these estimates for \(r\) on
+\(G^*\setminus\{1\}\) to \(e\) on \(G\) costs at most
+\(l\) plus twice the approximating constant, hence \(o(q)\).
+
+If \(l=q^{1/2}\), we are done by taking \(v=w=q^{3/8}\)
+and \(T=q^{7/16}\), assigning equality at the threshold to
+one of the two groups. Suppose now \(l=q^{2/3}\), put
+\(s=q^{1/3}\), and assume, along a subsequence, that the
+minimum error over nonnegative constants is at least
+\(\gamma q\) for some fixed \(\gamma>0\). Minimizing is
+legitimate since a constant with error no larger than the
+zero constant satisfies \(lc_G\le2B\).
+
+For any fixed \(0<\eta<1\), the above bounds with
+\(w=s^{1+\eta}\), \(v=s^{1-\eta}\), \(T=s^{1-\eta/2}\)
+give total error \(o(q)\) outside the middle range.
+Thus the middle parts have \(\sum w_j^2\ge\gamma q/2\)
+for large \(q\). In particular there are at least
+\((\gamma/2)s^{1-2\eta}\) of them.
+
+\emph{Duality.}
+The same holds for \(U^\perp\), the annihilator of \(U\)
+for the absolute trace pairing on \(K\). Indeed, for every
+\(z\ne0\),
+\[
+ |U\cap zU|=\frac{q^2}{|U+zU|}
+ =|U^\perp\cap z^{-1}U^\perp|=|U^\perp\cap zU^\perp|.
+\]
+Thus \(r,e,B\) are identical for the two spaces. Passing to
+a further subsequence and letting \(\eta\) tend to zero
+sufficiently slowly, we have for each space a family of
+\(\eqs s\) different \(G\)-directions whose intersections
+with the space have size \(\eqs s\), uniformly. This follows
+by using \(\eta=1/j\) and taking indices large enough for
+both conclusions at step \(j\). The upper bound on the
+size of the families follows from \(\sum_j w_j^2\sml q\).
+
+We record an observation about two independent directions
+\(u,v\) over \(G\). Use either space, say \(U\), and let
+\(A=\{a\in G:au\in U\}\), \(C=\{b\in G:bv\in U\}\).
+Suppose \(|A|\eqs s^\alpha,\ |C|\eqs s\), where
+\(1\le\alpha\le3/2\), and for a set \(\mathcal T\subseteq G^*\)
+of scalars we have \(|A\cap tC|\eqs s\) uniformly.
+For \(t\in\mathcal T\) form the rectangle
+\[
+ I_t\times J_t=(A\cap tC)\times(C\cap t^{-1}A)\subseteq A\times C .
+\]
+If \(|\mathcal T|\ge s^{\alpha-1+c}\) for some fixed \(c>0\),
+there are distinct \(t,t'\) with
+\[
+ |I_t\cap I_{t'}|\,|J_t\cap J_{t'}|\bg s^{3-\alpha}.
+\]
+Indeed the total of these intersection sizes over ordered
+pairs is at least \(|\mathcal T|^2s^{3-\alpha-o(1)}\)
+by Cauchy--Schwarz, while the diagonal contributes at most
+\(|\mathcal T|s^{2+o(1)}\). For \(z=t/t'\), the intersections
+give, respectively, elements of \(C\cap zC\) after division
+by \(t'\), and of \(A\cap zA\) after multiplication by \(t\).
+Since the directions are independent, this implies
+\begin{equation}\label{rect}
+ |U\cap zU|\ge |A\cap zA|\,|C\cap zC|\bg s^{3-\alpha}.
+\end{equation}
+
+\emph{Three independent directions.}
+If the selected family for \(U\) contains three independent
+directions, use them as a \(G\)-basis of \(K\).
+The direct sum of their intersections with \(U\) has size
+\(\eqs s^3\), hence index \(\sml1\) in \(U\).
+Every selected direction still has \(\eqs s\) elements
+in that direct sum. All but the three basis directions
+have at least two nonzero coordinates. Retain \(\eqs s\)
+directions with the same coordinate support and normalize
+one coordinate to one. The other at most two coordinates
+determine the direction, so some other coordinate takes
+\(\bg s^{1/2}\) distinct nonzero values \(t\).
+Using that coordinate and the normalized one for \(u,v\)
+in the observation, each such direction gives
+\(|A\cap tC|\eqs s\) by projection of its intersection
+with the direct sum. Now~\eqref{rect} with \(\alpha=1\)
+contradicts~\eqref{basic}, since \(s^2\) exceeds
+\(q^{1/2}=s^{3/2}\) by a power. The same argument applies
+to the family for \(U^\perp\).
+
+\emph{Two planes.}
+We may therefore suppose the selected directions for \(U\)
+and \(U^\perp\) lie in \(G\)-planes \(P,P'\) respectively.
+Passing to a subsequence and exchanging the two spaces if
+needed, write
+\[
+ |U\cap P|\eqs s^\beta,\qquad
+ |U^\perp\cap P'|\eqs s^{\beta'},\qquad 2\le\beta\le\beta'.
+\]
+Here the exponents are limits of base-\(s\) logarithms and
+the lower bound follows from two independent directions
+in each plane. The annihilator \((P')^\perp\) for the
+absolute trace pairing is a \(G\)-line, since it is closed
+under \(G\)-scalars and has size \(s^2\). Moreover
+\[
+ |U\cap(P')^\perp|=\frac{|U|\,|(P')^\perp|}{|K|}
+                  |U^\perp\cap P'|\eqs s^{\beta'-1}.
+\]
+As each line meets \(U\) in at most \(s^{3/2+o(1)}\)
+points by the sum of squares bound, \(\beta'\le5/2\).
+
+If \(\beta'>2\), this line lies in \(P\), since otherwise
+the direct sum with \(U\cap P\) would have size
+\(\eqs s^{\beta+\beta'-1}\), exceeding \(s^3\).
+Choose it as the first basis direction \(u\) of \(P\).
+If \(\beta'=2\), take any selected direction for \(u\).
+Take a different selected direction for the second
+basis direction \(v\). In the observation above we now
+have \(\alpha=\beta'-1\), \(|C|\eqs s\).
+The direct sum \(Au+Cv\) has size \(\eqs s^{\beta'}\)
+inside \(U\cap P\), forcing \(\beta=\beta'\).
+Thus each selected direction other than the two axes
+meets \(Au+Cv\) in \(\eqs s\) points. Writing it as
+\(G(tu+v)\) supplies \(\eqs s\) distinct values of \(t\)
+with \(|A\cap tC|\eqs s\).
+By~\eqref{rect} and~\eqref{basic},
+\(3-\alpha\le3/2\), so \(\alpha=3/2\).
+
+\emph{The endpoint.}
+Take annihilators \(A^\circ,C^\circ\) now within \(G\),
+using its own absolute trace. Their sizes are
+\(\eqs s^{1/2}\) and \(\eqs s\). Each of the above
+\(\eqs s\) scalars satisfies
+\[
+ |A^\circ\cap t^{-1}C^\circ|
+ =\frac{|G|}{|A+tC|}
+ =\frac{|G|\,|A\cap tC|}{|A|\,|C|}\eqs s^{1/2}.
+\]
+For each such \(t\) take two distinct nonzero elements
+\(x,y\) of this intersection. There are \(\eqs s^2\)
+triples \((t,x,y)\) and at most \(s^{1+o(1)}\) pairs
+\((x,y)\). Hence some pair works for \(\bg s\) distinct
+scalars. With \(z=x/y\ne1\), the elements \(tx=z(ty)\)
+show \(|C^\circ\cap zC^\circ|\bg s\). Duality gives
+\[
+ |C\cap zC|=\frac{|C|^2}{|G|}|C^\circ\cap zC^\circ|\bg s,
+ \qquad |A\cap zA|\ge |A|^2/|G|\bg s .
+\]
+The two independent directions again give
+\(|U\cap zU|\bg s^2\), contradicting~\eqref{basic}.
+This proves the lemma.
+\end{proof}
+
+\section{A second energy scale}\label{correction}
+
+\subsection*{Removing the subfield contributions}
+
+Put \(h=e\one_{K\setminus\bigcup_{G\in\mathcal G}G}\).
+We have
+\begin{equation}\label{overlap}
+ e=h+\sum_{G\in\mathcal G}c_G\one_G+u,\qquad \|u\|_1=o(q).
+\end{equation}
+Indeed if both fields occur, their intersection has size
+\(q^{1/6}\), since \(\gcd(2k/3,2k/4)=2k/12\).
+Double counting on their intersection costs only \(o(q)\)
+by~\eqref{flat} and \(q^{1/6}c_G=o(q)\).
+
+Choose \(d_G\) to be the nearest nonnegative integer multiple
+of \(q/|G|\) to \(c_G\), breaking ties arbitrarily. Consider
+\[
+ F^\#=F+\sum_{G\in\mathcal G}d_G\one_G,\qquad
+ M^\#=\sum_x F^\#(x)^2 .
+\]
+The corrections are nonnegative, so \(F^\#\ge1\) on \(S\).
+Each correction has Fourier transform \(d_G|G|\one_{G^\perp}\),
+a multiple of \(q\) pointwise. Here \(G^\perp\) denotes the
+annihilator for the trace pairing. By~\eqref{any},
+\begin{equation}\label{low}
+ M^\#\gg q^{1+\delta_0}.
+\end{equation}
+
+We show that this mass must occur away from the corrected
+subfields, up to factors \(q^{o(1)}\). By~\eqref{overlap},
+\[
+ F^\#=P-h-u+\sum_{G\in\mathcal G}(d_G-c_G)\one_G .
+\]
+At a frequency in at most one of the annihilators the
+Fourier transform of the last sum has modulus at most \(q/2\).
+Since \(\|\widehat u\|_\infty=o(q)\) and each nonzero
+coefficient of \(\widehat{F^\#}\) has modulus at least \(q\),
+\[
+ |\widehat{F^\#}|\le3\big(|\widehat P|+|\widehat h|\big)
+\]
+there for all sufficiently large \(q\).
+If both fields occur, their sum as additive subgroups has
+size \(q^{2/3+1/2-1/6}=q\). Hence their annihilators intersect
+in \(q^2/q=q\) frequencies. At each of these exceptional
+frequencies the trivial bound \(\|F^\#\|_1\sml q\) applies
+by~\eqref{basic} and~\eqref{flat}.
+Parseval, dividing squared Fourier mass by \(q^2\), gives
+\[
+ M^\#\sml q+\sum_x h(x)^2 .
+\]
+Conversely \(M^\#\ge\sum_x h(x)^2\) since \(F^\#=-h\)
+on the support of \(h\). By~\eqref{low},
+\begin{equation}\label{mass}
+ \sum_x h(x)^2\eqs M^\#\sml q^{3/2},
+\end{equation}
+where the upper bound follows from
+\(\sum h^2\le(\max e)B\) and~\eqref{basic}.
+
+\subsection*{A smaller reciprocal-energy set}
+
+By dyadic pigeonholing in~\eqref{mass}, choose \(t\ge1\) and
+\[
+ T=\{x:t\le h(x)<2t\},\qquad L=|T|,
+ \qquad t^2 L\eqs M^\# .
+\]
+This set is invariant under inversion and addition of one,
+since every excluded subfield and \(e\) have these symmetries
+away from \(0,1\). On \(T\) one has \(F^\#=-h\le-t\).
+By~\eqref{general}, for every \(Y\subseteq T\),
+\begin{equation}\label{second}
+ E(Y)\ge \frac{q^2t^4|Y|^4}{(M^\#)^3}
+ \bg \frac{q^2}{(tL)^2}\,\frac{|Y|^4}{L}.
+\end{equation}
+Now \(tL\le B\sml q\), while \(E(T)\le L^3\)
+in~\eqref{second} gives \(tL\bg q\).
+Thus \(tL\eqs q\) and
+\[
+ L\eqs q^2/M^\#,\qquad
+ q^{1/2-o(1)}\le L\le q^{1-\delta_0+o(1)} .
+\]
+Lemma~\ref{scaled} gives a subfield of size \(\eqs L\)
+meeting \(T\). The displayed range forces its index in
+\(K\) to be three or four for all sufficiently large \(q\).
+But \(T\) was constructed to avoid both subfields.
+This contradiction proves Theorem~\ref{excess} and hence
+Theorem~\ref{strong} by Lemma~\ref{grids}.
+\hfill\(\square\)
+
+\section{Integer Sidon sets in windows of affine subspaces}
+
+Write \(K=\F_{q^2}\), \(H=\F_q\), and \(N=q^2-1\).
+Choose a generator \(g\) of \(K^*\).
+For \(D\subset K^*\), write
+\[
+ P_M(D)=\{i\in[1,M]\cap\Z:g^i\in D\},\qquad P(D)=P_N(D).
+\]
+An integer set is Sidon if distinct unordered pairs, with repetitions
+allowed, have distinct sums. Equivalently, all positive differences are
+distinct. Two different integer differences may still agree modulo \(N\).
+
+\begin{theorem}\label{gap}
+Let \(U\subset K\) be an additive subgroup of order \(q\),
+let \(a\notin U\), and put \(D=a+U\). Assume \(U\ne bH\)
+for every \(b\in K^*\). For every \(M\ge9N/10\) and every
+integer Sidon set \(B\subseteq P_M(D)\), one has
+\[
+ |B|\le (9999/10000+o(1))\sqrt M\qquad (q\to\infty),
+\]
+uniformly over the choices of \(U,a,g,M\).
+\end{theorem}
+
+Any window of \(M\) consecutive integers is equivalent after
+a translation, which scales \(D\). The exceptional spaces \(a+bH\)
+give the classical Bose--Chowla construction~\cite{bose}.
+
+Davis and collaborators~\cite{affine} proved the stronger estimate
+\((299/300+o(1))q\) when \(M=N\), and \( (9/10+o(1))q\)
+for multiplicative Sidonicity. Their proof includes the geometric
+direction bound, the variance argument on lines, the three short arcs
+of radius \(1/5\) in characteristic two, and the comparison with the
+integer difference kernel. We give those ingredients with explicit
+credit. The quoted full-period integer estimate alone ceases to
+give a gap from \(\sqrt M\) once \(M/N\le(299/300)^2\).
+The main additional estimate below bounds the number of short
+cyclic pairs removed during restriction to the window. It uses
+the \(L^2\) constraint on the retained marks to control the cost
+of each deleted endpoint. We also give a direct proof of the
+direction bound.
+
+\begin{cor}\label{prefix}
+Put \(A=\{1,2,5,7,21\}\). If \(M\ge9N/10\) and
+\(C\subseteq[1,M]\cap\Z\) is an integer Sidon set containing
+\(A\), then for every additive \(U\) of order \(q\) and
+every \(a\notin U\),
+\[
+ |C\cap P_M(a+U)|\le (9999/10000+o(1))\sqrt M .
+\]
+Thus even adding \(o(\sqrt M)\) exceptional marks to such a
+host cannot give an asymptotically optimal extension of \(A\).
+\end{cor}
+
+This is the translate by one of the obstruction \(A_0\) from
+round 3 of Erd\H{o}s Problem a Day~\cite{epad}.
+The Bose--Chowla deletion obstruction is due to Davis~\cite{kr}.
+We give an elementary proof for this prefix. The integer extension
+problem of Erd\H{o}s allows arbitrary sets and remains open.
+This proportional gap does not cover short windows below the stated
+threshold or linear hosts through zero with only binary scalars.
+
+\section{Missing quotients and affine intersections}
+
+Let \(F=\{t\in K:tU\subseteq U\}\). It is a field, since each
+nonzero member maps \(U\) bijectively to itself. Write \(|F|=r\),
+\(q=r^k\). The assumption in Theorem~\ref{gap} means \(k\ge2\).
+Set
+\[
+ R=\{x/y:x,y\in U\setminus\{0\}\},\qquad S=K^*\setminus R .
+\]
+We use the bound
+\begin{equation}\label{direction}
+ |R|\ge q^2/r-1,\qquad |S|\le q^2(1-1/r).
+\end{equation}
+This is a finite geometry bound. The \(F\)-linear set determined
+by \(U\times U\) in \(\PP^1(K)\) has rank \(2k=[K:F]\)
+and \(|R|+2\) points. It has a point of weight one by
+Csajb\'ok, Marino and Pepe~\cite[Theorem 5]{cmp}, since any larger
+field of linearity of the vector space \(U\times U\) would
+stabilize \(U\). Apply the minimum size bound recalled in
+Castello et al.~\cite[Theorem 2.1]{cg}.
+An elementary proof of~\eqref{direction} is included in the appendix.
+
+For \(z\in K^*\setminus\{1\}\) put
+\[
+ s_D(z)=\#\{(x,y)\in D^2:x=zy\}=|D\cap zD|.
+\]
+For \(z\in S\), \(U\cap zU=\{0\}\), hence \(U\oplus zU=K\)
+and \(s_D(z)=1\). For \(z\in R\) the affine intersection is empty
+or a translate of \(U\cap zU\), so that \(s_D(z)=0\) or
+\(s_D(z)\ge r\). In particular
+\begin{equation}\label{one}
+ S=\{z\in K^*\setminus\{1\}:s_D(z)=1\}.
+\end{equation}
+The set \(S\) is invariant under \(z\mapsto z^{-1}\)
+and \(z\mapsto1-z\), by interchanging numerator and denominator
+and by taking differences in \(U\).
+
+For now take \(9N/10\le M\le N\).
+Put \(X=\{g^i:i\in B\}\subseteq D\) and define \(s_X\)
+in the same way. For \(z\ne0,1\), each of the two integer
+representatives of its cyclic coordinate in \((-N,N)\) occurs
+as a difference at most once. Thus \(s_X(z)\le2\).
+
+\section{Scalar fields of size at least three}
+
+Suppose \(r\ge3\). We use the line argument
+of~\cite{affine} with a separate count at the small scalar sizes.
+Call an ordered pair of distinct points
+\(x,y\in D\) bad if \(x/y\in R\). The number of bad pairs is
+\[
+ L=q(q-1)-|S|\ \ge\ q(q-r)/r .
+\]
+Badness is constant on all ordered distinct pairs of any
+\(F\)-affine line in \(D\). Indeed, if \(x/y=u/v\)
+for nonzero \(u,v\in U\), then \(x=cu\), \(y=cv\) for the
+same \(c\in K^*\), and their line lies in \(cU\).
+Consequently there are \(L/(r(r-1))\) bad lines.
+At most \(2L/r\) of the bad pairs lie in \(X^2\), since a
+represented bad ratio has at least \(r\) representations in
+\(D\) and at most two in \(X\). If \(3\le r\le5\), this gives
+\[
+ |X|(|X|-1)\le q(q-1)-(1-2/r)L\le (8/9+o(1))q^2 .
+\]
+This suffices since \(\sqrt{(8/9)/(9/10)}<.9999\).
+
+For each line \(\ell\) put \(x_\ell=|\ell\cap X|\),
+and let \(\EE_b\) denote uniform average over the bad lines.
+We obtain
+\[
+ \EE_b x_\ell(x_\ell-1)\le 2(r-1),
+ \qquad
+ \EE_b(x_\ell/r)\le\frac{1+\sqrt{8r-7}}{2r}\le\frac58 \quad(r\ge6).
+\]
+The second bound uses convexity and \(r\ge6\).
+On the other hand, with \(p=|X|/q\) one has the exact identity
+\[
+ \sum_{\ell\ \mathrm{all}}(x_\ell-rp)^2
+    =\frac{q(q-r)}{r-1}\,p(1-p).
+\]
+Indeed each point is on \((q-1)/(r-1)\) lines and each pair is
+on one line, so the first two moments follow by counting incidences.
+The bad lines number at least \(q(q-r)/(r^2(r-1))\).
+Cauchy--Schwarz gives
+\[
+ p-\sqrt{p(1-p)}\le \EE_b(x_\ell/r)\le5/8 .
+\]
+This excludes \(p\ge93/100\) when \(r\ge6\), which suffices. It also gives
+\(p\le 1/2+O(r^{-1/2})\) when \(r\) tends to infinity,
+using the preceding sharper bound on \(\EE_b(x_\ell/r)\).
+
+\section{Three short distances in characteristic two}
+
+For the remaining case \(r=2\), so \(q=2^k\),
+we recall the three-arc estimate from~\cite{affine}.
+The bound \(s_X\le2\) alone is compatible with every nonempty
+bad fiber having size two. We will use the actual signs of
+integer differences.
+
+Write \(\tau(z)\in\R/\Z\) for the cyclic coordinate of
+\(z\in K^*\), divided by \(N\). Set \(h=1/5\) and let
+\(J(t)=\one_{\{\|t\|\le h\}}\), where \(\|t\|\) is distance
+to the nearest integer.
+
+\begin{lemma}[Davis and collaborators~\cite{affine}]\label{short}
+Uniformly over the cyclic coordinates,
+\[
+ \frac1N\sum_{z\in S}J(\tau(z))\le\frac{43}{150}+o(1).
+\]
+\end{lemma}
+\begin{proof}
+For uniform \(z\in K\setminus\{0,1\}\), the pair
+\[
+ (t,u)=(\tau(z),\tau(1-z))
+\]
+becomes equidistributed on the two-dimensional torus.
+For completeness, take a fixed nonzero integer frequency pair
+\((m,n)\) and let \(\chi(z)=\exp(2\pi i\tau(z))\).
+For large \(N\) at least one of the characters \(A=\chi^m\),
+\(B'=\chi^n\) is nontrivial. The sum of \(A(z)B'(1-z)\)
+over \(z\ne0,1\) has absolute value at most \(q\).
+Indeed, in its squared absolute value the diagonal contributes
+\(N-1\). The off-diagonal change of variables
+\[
+ (z,w)\longmapsto (v,s)=(z/w,(1-z)/(1-w))
+\]
+is a bijection on pairs of distinct elements of
+\(K\setminus\{0,1\}\), since \(w=(1-s)/(v-s)\).
+The off-diagonal sum is therefore
+\[
+ \left(\sum_{v\ne0,1}A(v)\right)
+ \left(\sum_{s\ne0,1}B'(s)\right)
+ -\sum_{v\ne0,1}(AB')(v).
+\]
+Each character sum here is \(N-1\) or \(-1\) according as
+the character is trivial or nontrivial, giving the assertion.
+Equidistribution follows by the Fourier criterion.
+
+Now \(W=J(t)+J(u)+J(t-u)\) counts the short distances
+between \(0,t,u\). In characteristic two,
+\(t-u=\tau(z/(z-1))\). The transformations involved permute
+\(S\), so
+\[
+ 3\sum_{z\in S}J(\tau(z))
+ =\sum_{z\in S}W
+ \le |S|+\sum_{z\ne0,1}(W-1)_+.
+\]
+For independent uniform \(t,u\), any specified two of the
+three distances are short with probability \(4h^2\), by
+pairwise independence of \(t,u,t-u\). All three are short
+with probability \(3h^2\). Indeed in \([-h,h]^2\) this
+removes the two triangles where \(|t-u|>h\), since \(3h<1\).
+The identity
+\((W-1)_+=\binom W2-\one_{\{W=3\}}\)
+therefore gives mean \(9h^2\). The discontinuities lie on
+finitely many line segments, so the empirical mean has the same
+limit. By~\eqref{direction} the desired bound is
+\((1/2+9/25)/3=43/150\).
+\end{proof}
+
+\section{The opposite bound from the integer marks}\label{windowkernel}
+
+We first recall the short-difference argument behind equidistribution
+of dense Sidon sets. We allow bounded \(M/N\) in this lemma
+to prepare for the case \(M>N\).
+
+\begin{lemma}\label{limit}
+If \(B\subseteq[1,M]\cap\Z\) is Sidon and \(M/N\) stays bounded,
+then any weak limit of \(q^{-1}\sum_{i\in B}\delta_{i/N}\) as
+\(q\to\infty\) has a density \(f\) with \(\int f^2\le1\).
+\end{lemma}
+\begin{proof}
+Write \(\mu_q\) for the displayed measure. For each fixed \(b>0\),
+convolving with the uniform probability density on \([0,b]\)
+gives squared \(L^2(\R)\) norm
+\[
+ b^{-2}\iint (b-|x-y|)_+\,d\mu_q(x)d\mu_q(y)
+ \le \frac{|B|}{bq^2}+
+     \frac{2}{b^2q^2}\sum_{j=1}^{\lfloor bN\rfloor}(b-j/N)
+ \le 1+o(1).
+\]
+Here each positive integer difference occurs at most once,
+which also gives \(|B|=O(q)\) by counting all of them.
+The kernel is continuous, so the limiting measure \(\mu\)
+has the same squared norm bound \(1\) after convolution for
+every \(b>0\). Testing against continuous compactly supported
+functions and letting \(b\downarrow0\) gives
+\(\left|\int v\,d\mu\right|\le\|v\|_2\). The representation
+theorem for \(L^2\) now gives the claim.
+\end{proof}
+
+Return to \(9N/10\le M\le N\) and \(r=2\).
+Pass to a subsequence on which \(M/N\to\lambda\in[9/10,1]\),
+\(|B|/\sqrt M\to p\) and the measures of Lemma~\ref{limit}
+converge, which we can do by compactness. The limit density \(f\)
+is supported on \([0,\lambda]\) and has integral \(p\sqrt\lambda\).
+Write
+\[
+ f=\frac{p}{\sqrt\lambda}\one_{[0,\lambda]}+v,\quad
+ \int v=0,\quad \|v\|_2^2\le\Delta=1-p^2,\quad
+ \eta=1-p\sqrt\lambda=\lim\frac{|D\setminus X|}{q}.
+\]
+In particular \(p\le1\).
+For \(0\le d\le1\), write
+\[
+ \sigma(d)=\one_{\{d\le h\}}-\one_{\{d\ge1-h\}} .
+\]
+For \(z\ne0,1\), use \(0<t=\tau(z)<1\).
+Let \(P_z,Q_z\) indicate occurrence of \(Nt,N(t-1)\)
+respectively in \(B-B\). Thus \(s_X(z)=P_z+Q_z\).
+The signed comparison of~\cite{affine}, retaining only losses
+on the arc, is
+\begin{equation}\label{sign}
+ \one_S(z)J(t)\ge
+ \sigma(t)(P_z-Q_z)-J(t)(s_D(z)-s_X(z)).
+\end{equation}
+Indeed when the signed term is positive exactly one lift occurs.
+If \(z\notin S\), at least one representation must then be lost
+by~\eqref{one}. Otherwise the signed term is covered by \(J(t)\).
+
+\paragraph{Localizing the loss.}
+Upon summing, every positive difference \(j\) of \(B\) contributes
+\(2\sigma(j/N)\) to the signed term. The loss is the number of ordered
+pairs at circular distance at most \(h\) incident with the omitted
+points \(Y=D\setminus X\). For two omitted endpoints it is at
+most \(|Y|^2\). For a given omitted endpoint the other point,
+if retained, must lie in an arc of length \(2h\).
+By the displayed decomposition of \(f\) the mass of any such arc is
+at most \(2hp/\sqrt\lambda+\sqrt{2h\Delta}\).
+This bound holds up to \(o(1)\) uniformly over all arcs for the
+discrete measures as well. Otherwise choose a subsequence of bad arcs
+with converging starting points and use that the limit has no atoms
+at the endpoints. Thus the loss divided by \(N\) has upper limit
+at most
+\begin{equation}\label{lost}
+ L_\lambda(p)=2\eta\left(2hp/\sqrt\lambda+\sqrt{2h\Delta}\right)
+                 +\eta^2 .
+\end{equation}
+
+Divide~\eqref{sign} summed over \(z\) by \(N\). The diagonal
+in the discrete sum costs \(o(1)\), and the jump lines of the
+kernel have measure zero in the limiting product measure.
+Lemma~\ref{short} and~\eqref{lost} give
+\begin{equation}\label{kernel}
+ \frac{43}{150}\ \ge\
+ \int_0^\lambda\!\!\int_0^\lambda
+       \sigma(|x-y|) f(x) f(y)\,dx\,dy - L_\lambda(p).
+\end{equation}
+
+\paragraph{The kernel on a shorter interval.}
+Write \(T\) for the integral operator with kernel \(\sigma(|x-y|)\)
+on \([0,\lambda]\), and \(e=\one_{[0,\lambda]}/\sqrt\lambda\).
+With \(h=1/5\),
+\[
+ B_\lambda:=\langle e,Te\rangle
+  = 2h-\frac{h^2+(\lambda+h-1)^2}{\lambda}
+  =2-\lambda-\frac{17}{25\lambda}.
+\]
+Each row of the signed kernel has integral between \(0\) and
+\(2h\), because the positive part has length at least \(h\)
+and the negative part at most \(h\). The absolute kernel has
+row and column integrals at most \(2h\), since its support
+is inside a circular arc of length \(2h\). Hence
+\(\|Te-he\|_2\le h\), and by Cauchy--Schwarz,
+\(\|T\|_{2\to2}\le2h\). As \(v\perp e\),
+\[
+ \langle f,Tf\rangle\ge p^2 B_\lambda-2h p\sqrt\Delta-2h\Delta .
+\]
+At \(p=1\) the margin over the upper bound in~\eqref{kernel}
+is
+\[
+ G(\lambda)=B_\lambda-\frac45
+       \frac{1-\sqrt\lambda}{\sqrt\lambda}
+             -(1-\sqrt\lambda)^2-\frac{43}{150}.
+\]
+Its derivative is
+\(\lambda^{-1/2}-2+17/(25\lambda^2)+2/(5\lambda^{3/2})\),
+at least \(2/25\) on this interval. At \(\lambda=9/10\)
+one has \(B_\lambda=31/90\), \(1/\sqrt\lambda<19/18\)
+and \(1-\sqrt\lambda<.052\), so \(G(\lambda)>.01\).
+
+For \(p\ge.9999\) we have \(\eta<.052\),
+\(\Delta<.0002\) and \(\sqrt\Delta<.015\).
+Replacing \(p=1\) by this \(p\) in the integral lower bound
+costs at most \(4h\Delta+2h\sqrt\Delta\), since \(B_\lambda\le2h\).
+In~\eqref{lost} the increase is at most
+\(3(1-p)+2\eta\sqrt{2h\Delta}\), by \(4h/\sqrt\lambda<1\)
+and \(0\le\eta-(1-\sqrt\lambda)\le1-p\).
+The total cost is less than \(.008\). This contradicts
+\eqref{kernel} and proves the result for \(M\le N\).
+
+\paragraph{A full-period comparison for later use.}
+When \(\lambda=1\), the same estimates exclude even \(p\ge.999\).
+Indeed \(G(1)=1/30\), \(\Delta<.002\),
+\(\sqrt\Delta<.045\), and \(\eta\le.001\).
+The displayed total cost is less than \(.023\).
+The sharper full-period statement of~\cite{affine} is also
+available for this step.
+
+\paragraph{An additional linear case.}
+If \(D=U\setminus\{0\}\) and \(r\ge3\), every represented ratio
+other than one has multiplicity at least \(r-1\ge2\) by scaling
+both entries by \(F^*\). Thus there are no singleton fibers.
+The proof of~\eqref{sign} works with zero on the left,
+and the same estimates apply with zero in place of \(43/150\).
+This gives the same gap in this linear case.
+
+\section{Longer windows and the five-mark prefix}\label{bosecase}
+
+Suppose \(M>N\), allowing several complete periods.
+For any \(D\) of size at most \(q\), let \(B\subseteq P_M(D)\)
+be integer Sidon. If \(n_x\) counts the selected labels
+representing \(x\), then
+\[
+ |B|^2/q-|B|\le\sum_{x\in D} n_x(n_x-1)\le 2M/N,
+\]
+because the corresponding differences are nonzero multiples of \(N\).
+Suppose \(|B|/\sqrt M\to p\ge.9999\) along a sequence.
+The last inequality gives bounded \(M/N\) and, after passage to
+a subsequence, \(M/N\to\lambda\in[1,1/p^2]\).
+By Lemma~\ref{limit}, use the decomposition of \(f\) above on
+\([0,\lambda]\), again with \(\Delta=1-p^2\ge0\).
+The mass beyond \(1\) is at most
+\[
+ p(\lambda-1)/\sqrt\lambda+\sqrt{(\lambda-1)\Delta}<.0005,
+\]
+since \(\lambda-1<.00021\) and \(\Delta<.0002\).
+Hence more than \(.999q\) marks are retained in the first
+period for all large \(q\), contradicting the full-period
+comparison for \(r=2\) or the stronger bound for \(r\ge3\).
+This finishes Theorem~\ref{gap} and the additional linear case.
+
+It remains to treat \(D=a+bH\) with \(a\notin bH\),
+\(b\ne0\), in Corollary~\ref{prefix}. The prefix \(A\)
+is Sidon by listing its ten positive differences. We recall
+the certificate from round 3 of~\cite{epad} that \(P(D)\)
+cannot contain \(A\).
+
+If all five marks lie in \(P(D)\), scaling \(D\) by \(g^{-1}\)
+gives an affine \(H\)-line containing \(1,g,g^4,g^6,g^{20}\).
+As \(g\notin H\), write \(g^2=Tg-D_0\) over \(H\).
+For \(j=4,6,20\), the sum \(1+g+\cdots+g^{j-1}\) must lie
+in \(H\), since the line through \(1,g\) is \(1+(g-1)H\).
+Its coefficient of \(g\) must vanish. At \(j=4\) this gives
+\(D_0=T^2+T+1\). With this substitution write \(F_j\)
+for that coefficient. Multiplying the previous sum by \(g\)
+and adding one yields
+\[
+ F_6=-T^4-2T^3-2T^2+1,\qquad
+ F_{20}\equiv E=8T^3+21T^2+28T+16\pmod{F_6}.
+\]
+The integer polynomial identity
+\[
+ (-24T-31)F_6+(-3T^2-2T+2)E=1
+\]
+excludes simultaneous vanishing in every characteristic.
+
+Choose \(c\in A\setminus P(D)\). The following argument suffices for
+the deletion obstruction in this case, which is also a consequence
+of Davis's stronger estimates~\cite{kr}. For \(t\in K^*\setminus H\),
+the two affine \(H\)-lines \(D,tD\) have different directions
+and intersect once. For \(t\in H^*\setminus\{1\}\) they are
+parallel and disjoint. Thus \(P(D)\) is Sidon even modulo \(N\).
+In particular its normalized counting measure as in
+Lemma~\ref{limit} tends to Lebesgue measure, since its mass is one
+and equality in Cauchy--Schwarz forces the limiting density to be one.
+
+For each \(x\in D\) except at most one, \(x/g^c\notin H\),
+because \(D\) meets the line \(g^cH\) at most once.
+For each such \(x\) there is exactly one \(y\in D\) such that
+\(z=xy/g^c\in D\). Each \(y\) occurs at most once by symmetry,
+and each \(z\) occurs at most twice by modular Sidonicity.
+
+We first exclude \(|C\cap P(D)|\ge .99q\) along a subsequence,
+where \(C\) contains the fixed prefix. In this paragraph use
+\(C\cap[1,N]\) if \(M>N\).
+Restrict to triples whose three labels \(i,j,l\) lie in
+\(C\cap P(D)\) and exceed 21. At most \(4(.01q+21)\)
+triples are lost, so at least \(.96q-O(1)\) remain.
+Then \(i+j\equiv c+l\pmod N\), with equality as integers
+impossible since \(c\) lies outside \(P(D)\).
+As \(0<i+j-c<2N\) and \(1\le l\le N\), we have
+\(i+j=N+c+l\). Sum over the surviving triples. The left
+side is at most \(2\sum_{d\in P(D)}d=(1+o(1))qN\).
+The right side is at least
+\[
+ \left(.96+\frac14(.96-.50)-o(1)\right)qN,
+\]
+because at most \((.50+o(1))q\) of the labels \(l\) lie
+below \(N/4\), by their multiplicity bound and equidistribution.
+This is a contradiction.
+
+For \(M>N\), the preceding first-period reduction applies.
+For \(M/N\to\lambda\in[9/10,1]\) with \(M\le N\),
+equidistribution of \(P(D)\) gives an additional upper bound
+\((\lambda+o(1))q\) on \(|C\cap P_M(D)|\).
+Since \(\min(\lambda,.99)/\sqrt\lambda\le\sqrt{.99}\),
+this completes Corollary~\ref{prefix}.
+\hfill\(\square\)
+
+\appendix
+\section{A direct proof of the quotient bound}
+
+Here is a self-contained derivation of the special case
+of the finite geometry bound~\eqref{direction} used above.
+Write \(n=2k\), take an \(F\)-basis \(u_1,\ldots,u_k\) of
+\(U\), and set
+\[
+ w_i=(u_1^{r^i},\ldots,u_k^{r^i})\in K^k,\qquad i\in\Z/n\Z.
+\]
+Every \(k\) consecutive rows are independent over \(K\).
+For the first \(k\), dependence would give a nonzero polynomial
+\(\sum_{j=0}^{k-1} c_j X^{r^j}\) vanishing on the \(F\)-span
+of the \(u_i\), with more roots than its degree. Apply
+Frobenius for the other blocks.
+
+\paragraph{Two bases after one replacement.}
+For a subset \(I\) of the cyclic indices let \(d(I)\) be its
+row rank. Since the indices split into two consecutive bases,
+\(|I|\le2d(I)\). Equality holds only for the empty and the full set.
+To see this, suppose a proper nonempty set attains equality and
+choose one of smallest size. All its cyclic translates attain
+equality, and any two such sets have intersection and union
+attaining equality by rank submodularity. Thus the translates
+of the chosen set coincide or are disjoint. The block containing
+zero is a subgroup, since translation by any of its elements
+preserves the block. The blocks are the residue classes modulo
+some divisor \(e>1\) of \(n\). Their spans form a direct sum
+because their ranks add to \(k\).
+
+Express \(w_k=\sum_{j<k}c_j w_j\) in the first basis.
+The coefficient \(c_0\) is nonzero by independence of rows
+\(1,\ldots,k\). By the direct sum property \(e\mid k\)
+and \(c_j=0\) unless \(e\mid j\). Hence the roots in \(K\)
+of \(X^{r^k}-\sum_{j<k} c_j X^{r^j}\) are closed under
+multiplication by \(\F_{r^e}\). The root set is precisely \(U\)
+by the root bound. This contradicts maximality of \(F\).
+
+We claim that the multiset of rows indexed by
+\(0,1,\ldots,n-2,n\), with \(w_n=w_0\), still splits into
+two bases. Start with bases indexed by \(0,\ldots,k-1\)
+and \(k,\ldots,n-1\). Draw an arrow from each index to
+every index with nonzero coefficient in its expansion in
+the opposite basis. If the set reachable from \(0\) were
+proper, its portions in the two bases would span the same
+subspace. Each portion is independent, so this set would
+attain equality above. Thus there is a shortest directed
+path from \(0\) to \(n-1\). In their respective bases replace
+each target on this path by its predecessor. In each basis
+the matrix of replacement coefficients on the removed rows
+is triangular in path order, with nonzero diagonal. A nonzero
+coefficient pointing to a later target would shorten the path.
+Thus both collections remain bases. The net effect duplicates
+\(w_0\) and removes \(w_{n-1}\), proving the claim.
+
+\paragraph{The coefficient.}
+Consider
+\[
+ G(T,Z)=\prod_{u,v\in U}(T-u-Zv).
+\]
+The coefficient \(C(Z)\) of \(T^{r^{n-1}}\) has degree at most
+\(r^n-r^{n-1}\) in \(Z\). It is nonzero. Indeed, form the square
+matrix with rows
+\[
+ \big(w_i,\ Z^{r^i} w_i,\ T^{r^i}\big),\qquad 0\le i\le n .
+\]
+Its determinant, divided by its leading coefficient in \(T\),
+equals \(G\). The leading coefficient is a nonzero Moore determinant
+because \(u_1,\ldots,u_k, Zu_1,\ldots,Zu_k\) are independent over
+\(F\) in \(K(Z)\), by the same root bound used above.
+The resulting monic polynomial vanishes at all \(r^n\) distinct
+elements \(u+Zv\) by column dependence.
+
+The minor obtained by deleting row \(n-1\) and the final column
+is nonzero by expansion along the second block of \(k\) columns.
+Each choice of \(k\) rows there gives a different power of \(Z\)
+by uniqueness of base-\(r\) digits. The partition into two bases
+just proved gives a nonzero product of minors in this expansion.
+Hence \(C\ne0\).
+
+For every \(z\in S\), \(U\oplus zU=K\), so
+\(G(T,z)=T^{r^n}-T\) and \(C(z)=0\).
+The degree bound gives \(|S|\le r^n-r^{n-1}\), as required.
+
+
+\begin{thebibliography}{99}\raggedright\small\setlength{\itemsep}{2pt}
+\bibitem{rrt}
+R.~M. Roth, N.~Raviv and I.~Tamo,
+\emph{Construction of Sidon spaces with applications to coding},
+\arx{1705.04560}.
+\bibitem{davis}
+C.~Davis,
+\href{https://itsdavis.com/solved-conjectures/results/binary-sidon-spaces/proof/}
+{\emph{Binary Sidon spaces at half dimension}},
+Solved Conjectures, December 2026.
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/830dca49cbc4ed0c1908702b8ac194e28962661e/results/binary-sidon-spaces/PROOF.md}
+{Source revision of 12 December}.
+\bibitem{davisearly}
+C.~Davis,
+\href{https://github.com/1337isnot1337/solved-conjectures/issues/1589\#issuecomment-7638148712}
+{\emph{Asymptotic proof, for checking}},
+Solved Conjectures, issue 1589, comment of 11 December 2026,
+23:07 UTC. See also the
+\href{https://itsdavis.com/solved-conjectures/results/binary-sidon-spaces/review/}
+{source and proof review}.
+\bibitem{gmt}
+H.~Gluesing-Luerssen, K.~Morrison and C.~Troha,
+\emph{Cyclic orbit codes and stabilizer subfields},
+\arx{1403.1218}.
+\bibitem{gl}
+H.~Gluesing-Luerssen and H.~Lehmann,
+\emph{Distance distributions of cyclic orbit codes}, \arx{1912.05522}.
+\bibitem{cg}
+C.~Castello, H.~Gluesing-Luerssen, O.~Polverino and F.~Zullo,
+\emph{Quasi-optimal cyclic orbit codes}, \arx{2501.03802}.
+\bibitem{epad}
+Erd\H{o}s Problem a Day,
+\href{https://erdosproblemaday.com/day/44-sidon-density-completion}
+{Problem 44, Sidon density completion}, rounds 3, 4 and 6.
+\bibitem{petridis}
+G.~Petridis,
+\emph{New proofs of Pl\"unnecke-type estimates for product sets in groups},
+\arx{1101.3507}.
+\bibitem{moh}
+A.~Mohammadi,
+\emph{Szemer\'edi--Trotter type results in arbitrary finite fields},
+\arx{1808.05543}.
+\bibitem{bkt}
+J.~Bourgain, N.~Katz and T.~Tao,
+\emph{A sum-product estimate in finite fields, and applications},
+\arx{math/0301343}.
+\bibitem{rs}
+C.~Reiher and T.~Schoen,
+\emph{Note on the theorem of Balog, Szemer\'edi, and Gowers},
+\arx{2308.10245}.
+\bibitem{bose}
+R.~C. Bose and S.~Chowla,
+\emph{Theorems in the additive theory of numbers},
+Comment. Math. Helv. 37 (1962/63), 141--147.
+\bibitem{affine}
+C.~Davis and collaborators,
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/f70972366e872b6f63fe64f10b3e7ded2d3a3900/research/erdos-44-sidon-extension/affine-subspace.md}
+{\emph{Affine subspace obstruction}}, 12 December 2026.
+See the
+\href{https://github.com/1337isnot1337/solved-conjectures/issues/1122\#issuecomment-7647390007}
+{release comment} and the
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/f70972366e872b6f63fe64f10b3e7ded2d3a3900/research/erdos-44-sidon-extension/affine-subspace-question.md}
+{earlier question}.
+\bibitem{kr}
+C.~Davis,
+\href{https://itsdavis.com/solved-conjectures/docs/erdos-kruckeberg-research/}
+{\emph{Erd\H{o}s--Kr\"uckeberg conjecture}},
+research log, section on the three cyclic constructions.
+\bibitem{cmp}
+B.~Csajb\'ok, G.~Marino and V.~Pepe,
+\emph{On the maximum field of linearity of linear sets},
+\arx{2306.07488}.
+\end{thebibliography}
+\end{document}

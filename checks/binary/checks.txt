@@ -1,0 +1,7 @@
+Incidence exponents and subfield cutoff passed.
+k=2, q=4, orbits=3, min D=0, largest Sidon size=3, fewest deletions=0, min lambda_2 at max intersection two=2, trimming cases=24
+  (D, max Sidon size) with orbit counts: [((0, 3), 2), ((12, 2), 1)]
+k=3, q=8, orbits=23, min D=0, largest Sidon size=7, fewest deletions=0, min lambda_2 at max intersection two=2, trimming cases=2944
+  (D, max Sidon size) with orbit counts: [((0, 7), 8), ((12, 6), 5), ((36, 5), 9), ((252, 3), 1)]
+k=4, q=16, orbits=791, min D=72, largest Sidon size=12, fewest deletions=3, min lambda_2 at max intersection two=12, trimming cases=4746
+  (D, max Sidon size) with orbit counts: [((72, 12), 72), ((84, 12), 80), ((108, 11), 136), ((108, 12), 64), ((120, 11), 80), ((144, 10), 106), ((144, 11), 78), ((180, 9), 4), ((180, 10), 76), ((228, 9), 24), ((228, 10), 26), ((396, 9), 40), ((780, 6), 4), ((2940, 4), 1)]

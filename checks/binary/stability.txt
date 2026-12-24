@@ -1,0 +1,4 @@
+k=2, q=4, {'direction partitions': 3, 'dual spaces': 3, 'grids with sparse columns': 48, 'two-hole columns': 24, 'valid subsets': 26}
+k=3, q=8, {'direction partitions': 23, 'dual spaces': 23, 'grids with sparse columns': 9600, 'two-hole columns': 14532, 'valid subsets': 2765}
+k=4, q=16, {'direction partitions': 791, 'dual spaces': 791, 'grids with sparse columns': 39828, 'two-hole columns': 15444, 'valid subsets': 791}
+k=6, q=64, {'direction partitions': 72, 'dual spaces': 36, 'grids with sparse columns': 5652, 'ordered rectangle comparisons': 367500, 'two-field overlaps': 36, 'two-hole columns': 47256, 'valid subsets': 36}
