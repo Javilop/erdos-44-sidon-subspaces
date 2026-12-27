@@ -15,6 +15,7 @@ jobs:
         with:
           persist-credentials: false
       - run: sha256sum --check SHA256SUMS
+      - run: python3 -IB check-genus-one.py
       - run: bash checks/check.sh
       - name: Install TeX and Poppler
         run: |
