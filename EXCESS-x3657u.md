@@ -1,5 +1,7 @@
 # The excess lemma for Erdős 44
 
+**Supplement of 27 December 2026** · [A reading map for Sections 8–13](#a-reading-map-for-sections-813)
+
 [Article](paper.pdf) · [Statement in the source](paper.tex#L174-L225) · [Finite proof checks](formal/Audit.lean)
 
 **Lemma.** Put $q=2^k$, $K=\mathbb F_{q^2}$ and let $U$ be any $k$-dimensional binary subspace of $K$. Write $U^*=U\setminus\{0\}$, $r(z)=|U^*\cap zU^*|$ for $z\ne0$, $e(z)=(r(z)-1)_+$ off $0,1$, and $e(0)=e(1)=0$. There exist absolute $\varepsilon>0$ and $k_0$ such that for every $k\ge k_0$ and every such $U$,
@@ -38,3 +40,159 @@ Only the separate explicit collision exponent in Section 4 uses the following re
 - At [lines 767–810](paper.tex#L767-L810), [Mohammadi, Theorem 2, (12) and (14)](https://arxiv.org/pdf/1808.05543#page=4) is applied with ambient size $q^2$, $X=(A+A)^{-1}$ and at most $n^2$ lines. Each affine subfield intersection must be $\ll\max(|G|^{1/2},|X|^{51/52})$. The paper checks this using $R\le q^{1/8000}$. The resulting bound is $O(n^2+(|X|^{173/104}+q^{-2/285}|X|^{476/285})n^{4/3})$. The exponent $1/8000$ belongs to that collision estimate only.
 
 The [companion prefix paper](https://github.com/Javilop/erdos-44-sidon-prefixes/blob/851fc085f8aba4652093a2e957993fea0d722a44/paper.pdf) uses a separate genus-one estimate for the four-mark constant $25/24-5/(8e)$. That step needs its own review. The excess lemma is a written asymptotic proof, independent of that estimate. The original coefficient-one question remains open.
+
+## A reading map for Sections 8–13
+
+The [statement and attribution](paper.tex#L1211-L1270) separate two
+claims. Write $K=\mathbb F_{q^2}$, $H=\mathbb F_q$, $N=q^2-1$ and fix a
+generator $g$ of $K^*$. A window consists of the labels $1\le i\le M$
+for which $g^i\in D$, with $D=a+U$, $|U|=q$, $a\notin U$, $U$ additive.
+Sidonicity means uniqueness of positive **integer** differences.
+Throughout $M\ge0.9N$.
+
+* For $U\ne bH$ every Sidon subset of the window has size at most
+  $(0.9999+o(1))\sqrt M$. Sections 9–12 treat $M\le N$. The first
+  paragraph of Section 13 removes that upper limit.
+* For a Sidon set containing $\{1,2,5,7,21\}$ the same bound holds on its
+  intersection with any such window. Only $U=bH$ needs another argument,
+  in the rest of Section 13.
+
+The geometry, line variance, three-arc method and the signed comparison
+come from Davis and collaborators as credited in Section 8. The window
+estimate uses a localized count of deleted pairs. None of these steps
+uses the companion paper's genus-one bound.
+
+### 9. Direction count and the two lifts
+
+Use the maximal field of scalars $F$ of $U$, $r=|F|$.
+For $z\ne0,1$ let $s_D(z)$ count ordered pairs $x=zy$ in $D$.
+The [affine intersection](paper.tex#L1274-L1313) is a singleton exactly
+for $z\in S$, the complement in $K^*$ of the quotients of nonzero
+elements of $U$. In fact $U\cap zU=0$ gives complementary spaces.
+Otherwise a nonempty intersection has at least $r$ points. For
+$X=\{g^i:i\in B\}$ with $M\le N$ the map is injective and $s_X(z)\le2$
+because a nonzero residue has two possible signed lifts in $(-N,N)$.
+This argument works in odd characteristic too.
+
+The required geometric bound is $|S|\le q^2(1-1/r)$. One can check it
+without the cited external geometry results using the appendix.
+
+1. [Lines 1674–1707](paper.tex#L1674-L1707) give two consecutive
+   Frobenius bases. A minimal nonempty proper tight row set would
+   partition the indices into translated blocks whose spans are a direct
+   sum. The linearized polynomial for $U$ would then have only powers
+   indexed by multiples of the block modulus, contradicting maximality of $F$.
+2. [Lines 1709–1724](paper.tex#L1709-L1724) use this strict rank bound
+   to exchange along a shortest directed path. A coefficient skipping
+   ahead shortens the path, hence the two replacement matrices are
+   triangular on the changed rows.
+3. [Lines 1726–1753](paper.tex#L1726-L1753) use the two new bases in
+   the determinant minor. Distinct choices have different powers of
+   $Z$, so they cannot cancel. The nonzero coefficient vanishes on $S$
+   and its degree is at most $q^2-q^2/r$.
+
+### 10. All scalar fields of size at least three
+
+[Lines 1317–1360](paper.tex#L1317-L1360) call a pair bad if its
+ratio is outside $S$. At least $L=q(q-1)-|S|\ge q(q-r)/r$ ordered
+pairs are bad. The retained set keeps at most $2L/r$ of them. For
+$r=3,4,5$ the lost proportion is at least $(r-2)/r^2-o(1)\ge1/9-o(1)$.
+Thus $|X|/\sqrt M\le\sqrt{80/81}+o(1)$.
+
+For larger $r$ average on the bad affine lines. Each has $r(r-1)$
+ordered pairs and badness propagates along the whole line since a bad
+pair belongs to some common $cU$. The second factorial moment of the
+retained count is at most $2(r-1)$, giving mean fraction at most
+$(1+\sqrt{8r-7})/(2r)\le5/8$. The variance on **all** lines,
+divided by the lower bound on the number of bad lines and by $r^2$,
+gives mean square deviation there at most $p(1-p)$ for $p=|X|/q$.
+Thus $p-\sqrt{p(1-p)}\le5/8$, which excludes $p\ge0.93$.
+
+### 11. The upper bound when the scalar field is binary
+
+In [lines 1364–1429](paper.tex#L1364-L1429), the character estimate
+for $(t,u)=(\tau(z),\tau(1-z))$ is uniform in the generator. The
+off-diagonal change of variables gives squared sum either $q^2$ or
+$1$ for any fixed nontrivial frequency pair once $q$ is large.
+Average over the entire field excluding zero and one, without assuming
+equidistribution on $S$. In characteristic two, the three transforms
+$z,1-z,z/(z-1)$ permute $S$ individually. If $W$ counts short arcs
+of radius $h=1/5$ among $t,u,t-u$, use
+
+$$
+ \sum_{z\in S} W \le |S|+\sum_{z\ne0,1}(W-1)_+ .
+$$
+
+Pair intersections have area $4h^2$, and the triple intersection
+has area $3h^2$. The excess has mean $12h^2-3h^2=9h^2$. Divide by
+three to get the upper bound $43/150+o(1)$ on the singleton short arc,
+with normalization by $N$.
+
+### 12. The lower bound from actual integer differences
+
+* [Weak limit, lines 1433–1473](paper.tex#L1433-L1473). Smoothing at
+  fixed width $b$ costs $o(1)$ on the diagonal. The off-diagonal
+  triangular sum costs at most $N/q^2$ by integer Sidonicity. Take the
+  weak limit first, then let $b$ decrease to zero. Now $p$ denotes
+  the limit of $|B|/\sqrt M$, $\lambda=\lim M/N$, and the density
+  decomposes as $f=p e+v$ with $e$ the normalized constant on
+  $[0,\lambda]$, $v\perp e$, $\|v\|_2^2\le\Delta=1-p^2$.
+* [Signs, lines 1474–1489](paper.tex#L1474-L1489). A positive signed
+  contribution means exactly one of the two integer lifts occurs.
+  A nonsingleton fibre has then lost at least one representation.
+  The residue and its inverse together count each positive difference
+  with twice its sign.
+* [Deleted endpoints, lines 1491–1518](paper.tex#L1491-L1518).
+  Write $\eta=1-p\sqrt\lambda$. For one omitted and one retained
+  endpoint, the retained endpoint lies in an arc of length $2h$.
+  Cauchy–Schwarz bounds the $v$ contribution by $\sqrt{2h\Delta}$
+  even for a wrapping arc, whose pieces have total length at most
+  $2h$. The discrete bound is uniform by compactness of starting
+  points and absence of boundary atoms. Count both orientations.
+  Two omitted endpoints cost at most $\eta^2$. The total normalized
+  loss is at most $2\eta(2hp/\sqrt\lambda+\sqrt{2h\Delta})+\eta^2$.
+* [Kernel and margins, lines 1520–1568](paper.tex#L1520-L1568).
+  Integrating the signed kernel against $e$ twice gives
+  $2-\lambda-17/(25\lambda)$. Its absolute row and column masses
+  are at most $2h$ and the signed row mass is between zero and $2h$.
+  Subtracting $he$ from $Te$ in the cross term thus costs at most
+  $2hp\sqrt\Delta$, and the pure error at most $2h\Delta$.
+  The margin at $p=1$ increases on $[0.9,1]$ since each positive
+  term in its derivative is minimized at 1. Its lower endpoint
+  exceeds $0.01$. For $p\ge0.9999$ the total deterioration is below
+  $0.008$, using $4h\Delta+2h\sqrt\Delta+3(1-p)+2\eta\sqrt{2h\Delta}$.
+  At $\lambda=1$ the initial margin $1/30$ also beats the cost
+  $0.023$ for $p\ge0.999$.
+
+The [extra linear case](paper.tex#L1570-L1576) has no singleton fibres
+by scaling when $r\ge3$. The binary linear case remains outside this
+particular proportional estimate.
+
+### 13. Longer windows and the exceptional affine lines
+
+[Lines 1580–1601](paper.tex#L1580-L1601) count repeated labels.
+Writing $m=|B|$, $x=M/N$, the inequality $m^2/q-m\le2x$ gives
+$(m/q)^2\le m/q+2x/q$. Since $m/q$ is bounded below by a positive
+constant times $\sqrt x$ in a proposed counterexample, $x$ is bounded.
+In the limit $p\sqrt\lambda\le1$. For $p\ge0.9999$ this forces
+$\lambda-1<0.00021$. The $L^2$ bound leaves less than $0.0005q$
+marks beyond the first period, up to $o(q)$. The first period alone
+contradicts the full-period bound.
+
+For $D=a+bH$, use the [five-mark identity](paper.tex#L1603-L1626).
+The combination of $F_6$ and the remainder of $F_{20}$ equals one over
+the integers, so reduction in any characteristic still excludes one
+prefix mark $c$. The [triple count](paper.tex#L1628-L1668) needs this
+mark in the ambient Sidon set, even though it lies outside the host.
+Only one choice of $x$ can have $x/g^c\in H$. Of the other triples,
+each discarded label costs at most $1+1+2$ occurrences. If at least
+$0.99q$ host marks survive, at least $0.96q-O(1)$ triples remain.
+Integer Sidonicity forces the wrap $i+j=N+c+l$ in every one of them.
+The left sum divided by $qN$ is at most $1+o(1)$, the right at least
+$0.96+(0.96-0.50)/4-o(1)=1.075-o(1)$. Full-period equidistribution
+also bounds the shorter window by $(\lambda+o(1))q$. Combining these
+bounds gives a ratio at most $\sqrt{0.99}+o(1)$.
+
+This reading map was prepared by OpenAI Codex for Javi Lopez. It is
+an author-side explanation of the written argument. The general
+coefficient-one extension problem remains open.
